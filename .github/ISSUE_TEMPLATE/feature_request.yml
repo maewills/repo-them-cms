@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Ideas are read against the rules in [CLAUDE.md](https://github.com/guttermoon/repo-them-cms/blob/main/CLAUDE.md), each of which says why it is there. An idea that keeps them is the quickest to land.
+        Ideas are read against the rules in [CLAUDE.md](https://github.com/maewills/repo-them-cms/blob/main/CLAUDE.md), each of which says why it is there. An idea that keeps them is the quickest to land.
 
   - type: textarea
     id: problem

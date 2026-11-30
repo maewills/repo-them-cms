@@ -67,7 +67,7 @@ export const MAKER_HOST = new URL(MAKER.url).host
  * /features and the star card, the security policy link and the source
  * line in /llms.txt hide themselves.
  */
-export const REPO_URL: string = "https://github.com/guttermoon/repo-them-cms"
+export const REPO_URL: string = "https://github.com/maewills/repo-them-cms"
 
 /** GitHub's "Use this template" page for the repository, or "" without one. */
 export const TEMPLATE_URL = REPO_URL ? `${REPO_URL}/generate` : ""

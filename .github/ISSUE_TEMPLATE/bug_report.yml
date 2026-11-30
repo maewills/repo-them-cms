@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thank you for taking the time. A security problem never goes here: the [security policy](https://github.com/guttermoon/repo-them-cms/security/policy) says where it does.
+        Thank you for taking the time. A security problem never goes here: the [security policy](https://github.com/maewills/repo-them-cms/security/policy) says where it does.
 
   - type: textarea
     id: what
