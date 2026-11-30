@@ -4,9 +4,9 @@
 [see it live](https://repo-them.denot.app), every word of it from one Notion
 database.
 
-[![CI](https://github.com/guttermoon/repo-them-cms/actions/workflows/ci.yml/badge.svg)](https://github.com/guttermoon/repo-them-cms/actions/workflows/ci.yml)
+[![CI](https://github.com/maewills/repo-them-cms/actions/workflows/ci.yml/badge.svg)](https://github.com/maewills/repo-them-cms/actions/workflows/ci.yml)
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fguttermoon%2Frepo-them-cms&project-name=repo-them&repository-name=repo-them&env=NOTION_TOKEN,NOTION_DATABASE_ID&envDescription=Your%20Notion%20integration%27s%20token%20%28ntn_%E2%80%A6%29%2C%20and%20the%20link%20to%20your%20copy%20of%20the%20REPO%20THEM%20template%20in%20Notion%20%28the%20whole%20link%20works%29.%20The%20guide%20shows%20where%20each%20one%20is.&envLink=https%3A%2F%2Fgithub.com%2Fguttermoon%2Frepo-them-cms%23set-it-up)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fmaewills%2Frepo-them-cms&project-name=repo-them&repository-name=repo-them&env=NOTION_TOKEN,NOTION_DATABASE_ID&envDescription=Your%20Notion%20integration%27s%20token%20%28ntn_%E2%80%A6%29%2C%20and%20the%20link%20to%20your%20copy%20of%20the%20REPO%20THEM%20template%20in%20Notion%20%28the%20whole%20link%20works%29.%20The%20guide%20shows%20where%20each%20one%20is.&envLink=https%3A%2F%2Fgithub.com%2Fmaewills%2Frepo-them-cms%23set-it-up)
 &nbsp; after [duplicating the Notion template](https://www.notion.so/4236f6ccb2c18175b890e03e8f6ca2a8): three steps, no code
 ([set it up](#set-it-up)).
 
@@ -165,7 +165,7 @@ untick them.
 your own copy of the code in your GitHub, a project on Vercel that builds
 from it, and two settings in that project.
 
-- **In one press.** Press [**Deploy with Vercel**](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fguttermoon%2Frepo-them-cms&project-name=repo-them&repository-name=repo-them&env=NOTION_TOKEN,NOTION_DATABASE_ID&envDescription=Your%20Notion%20integration%27s%20token%20%28ntn_%E2%80%A6%29%2C%20and%20the%20link%20to%20your%20copy%20of%20the%20REPO%20THEM%20template%20in%20Notion%20%28the%20whole%20link%20works%29.%20The%20guide%20shows%20where%20each%20one%20is.&envLink=https%3A%2F%2Fgithub.com%2Fguttermoon%2Frepo-them-cms%23set-it-up) and sign in with GitHub.
+- **In one press.** Press [**Deploy with Vercel**](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fmaewills%2Frepo-them-cms&project-name=repo-them&repository-name=repo-them&env=NOTION_TOKEN,NOTION_DATABASE_ID&envDescription=Your%20Notion%20integration%27s%20token%20%28ntn_%E2%80%A6%29%2C%20and%20the%20link%20to%20your%20copy%20of%20the%20REPO%20THEM%20template%20in%20Notion%20%28the%20whole%20link%20works%29.%20The%20guide%20shows%20where%20each%20one%20is.&envLink=https%3A%2F%2Fgithub.com%2Fmaewills%2Frepo-them-cms%23set-it-up) and sign in with GitHub.
   Vercel makes the copy in your GitHub and the project in one go, then asks
   for the two settings.
 - **From GitHub.** At the top of this page, press **Use this template**,
@@ -273,7 +273,7 @@ each one matters.
 
 ### Just looking?
 
-[Deploy the starter site](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fguttermoon%2Frepo-them-cms&project-name=repo-them&repository-name=repo-them) asks for nothing: with no Notion
+[Deploy the starter site](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fmaewills%2Frepo-them-cms&project-name=repo-them&repository-name=repo-them) asks for nothing: with no Notion
 connected it shows the starter content (a generic shop, posts, plans and
 team) from its own files, and keeps itself out of search. Add the two Notion
 settings later, and redeploy.
@@ -283,7 +283,7 @@ settings later, and redeploy.
 For working on the code, or making the database from scratch instead of
 duplicating the template. You need Node 22.18 or a newer 22, 24, or 26 and on.
 
-**1. Get the code.** [Use this template](https://github.com/guttermoon/repo-them-cms/generate)
+**1. Get the code.** [Use this template](https://github.com/maewills/repo-them-cms/generate)
 on GitHub (or fork it), then install it:
 
 ```bash

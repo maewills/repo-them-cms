@@ -14,7 +14,7 @@ of its own ([the list](README.md#documentation)).
   `npm run notion:check` checks the connection and the database's shape,
   and names every slot with no row.
 - **A page, a form or the shop misbehaves.** Open an issue with the
-  [bug form](https://github.com/guttermoon/repo-them-cms/issues/new/choose).
+  [bug form](https://github.com/maewills/repo-them-cms/issues/new/choose).
 - **The deploy fails.** Open an issue with Vercel's build log, its tokens
   and addresses taken out.
 

@@ -7,7 +7,7 @@ and corrections to the docs are all welcome.
 ## Before you start
 
 - **Something broken?** Open an issue with the
-  [bug form](https://github.com/guttermoon/repo-them-cms/issues/new/choose):
+  [bug form](https://github.com/maewills/repo-them-cms/issues/new/choose):
   what you did, what you saw and what you expected. The smallest steps that
   show it, or a failing test, is the most useful thing you can send.
 - **A security problem?** Never in an issue: [SECURITY.md](SECURITY.md) says
