@@ -25,7 +25,7 @@ const FORMS = readdirSync(join(ROOT, FORMS_DIR))
 const PAGE = ["CONTRIBUTING.md", "SUPPORT.md", "SECURITY.md", ".github/pull_request_template.md", ".github/FUNDING.yml", `${FORMS_DIR}/config.yml`, ...FORMS]
 
 test("every file GitHub's community profile looks for is there", () => {
-  for (const file of ["README.md", "LICENSE", "CODE_OF_CONDUCT.md", "CONTRIBUTING.md", "SECURITY.md", "SUPPORT.md", ".github/pull_request_template.md", ".github/FUNDING.yml", `${FORMS_DIR}/config.yml`]) {
+  for (const file of ["README.md", "LICENSE", "CODE_OF_CONDUCT.md", "CONTRIBUTING.md", "SECURITY.md", "SUPPORT.md", ".github/pull_request_template.md", ".github/FUNDING.yml", `${FORMS_DIR}/config.yml`, ...FORMS]) {
     assert.ok(existsSync(join(ROOT, file)), `${file} is missing`)
   }
   assert.ok(FORMS.length >= 2, "a bug form and an idea form")
@@ -47,10 +47,10 @@ test("the README opens on the live demo, and its first picture goes there", () =
   assert.match(opening, new RegExp(`<a href="${DEMO_URL.replace(/[.]/g, "\\.")}"><picture>`), "the first picture is a link to the demo")
 })
 
-test("the Sponsor button sends people to the maker and nowhere else", () => {
+test("the Sponsor button links to GitHub Sponsors and the maker's site", () => {
   const funding = read(".github/FUNDING.yml")
   const entries = funding.split("\n").filter((line) => line.trim() && !line.trimStart().startsWith("#"))
-  assert.deepEqual(entries, [`custom: ["${MAKER.url}"]`])
+  assert.deepEqual(entries, ["github: [maewills]", 'custom: ["https://denot.app/"]'])
 })
 
 test("the code of conduct is the Contributor Covenant 2.1, with somewhere to report", () => {
