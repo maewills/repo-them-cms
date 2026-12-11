@@ -44,8 +44,9 @@ function webAddress(link: string | undefined): string | undefined {
 }
 
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`
-/** The maker's own `@id`, so this graph joins theirs if their site uses it. */
-export const PERSON_ID = `${MAKER.url}/#person`
+/** The maker's own `@id`, the one their site gives them, so this graph and
+ *  theirs join into one person rather than two of the same name. */
+export const PERSON_ID = MAKER.id
 
 export const pageUrl = (path: string) => (path === "/" ? `${SITE_URL}/` : `${SITE_URL}${path}`)
 
@@ -53,7 +54,7 @@ const person = () => ({
   "@type": "Person",
   "@id": PERSON_ID,
   name: MAKER.name,
-  url: MAKER.url,
+  url: MAKER.profile,
   email: `mailto:${MAKER.email}`,
   knowsAbout: ["Notion", "Next.js", "Websites built on Notion"],
 })

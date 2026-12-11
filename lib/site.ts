@@ -53,6 +53,11 @@ export const MAKER = {
    *  to the maker's site */
   studio: "Denot",
   url: "https://denot.app",
+  /** the page about the maker, which structured data names as hers */
+  profile: "https://denot.app/about",
+  /** the `@id` the maker's own site gives her in its structured data, so a
+   *  search engine reading both sites knows them for one person's work */
+  id: "https://denot.app/#megan-williams",
   email: "hello@denot.app",
 } as const
 
