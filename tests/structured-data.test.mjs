@@ -54,9 +54,14 @@ test("the site's graph: the website, made by its maker, under the maker's own @i
   assert.equal(site.inLanguage, SITE_LANGUAGE)
   assert.deepEqual(site.creator, { "@id": PERSON_ID })
   assert.deepEqual(site.author, { "@id": PERSON_ID })
-  assert.equal(person["@id"], `${MAKER.url}/#person`)
+  // the @id the maker's own site gives her (denot.app's structured data), so
+  // the two graphs join on her
+  assert.equal(PERSON_ID, "https://denot.app/#megan-williams")
+  assert.equal(person["@id"], MAKER.id)
   assert.equal(person.name, MAKER.name)
-  assert.equal(person.url, MAKER.url)
+  // the page about her, on her own site
+  assert.equal(person.url, "https://denot.app/about")
+  assert.ok(person.url.startsWith(`${MAKER.url}/`))
   assert.equal(person.email, `mailto:${MAKER.email}`)
 })
 

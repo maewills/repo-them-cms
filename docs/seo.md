@@ -123,7 +123,7 @@ the site's own name beside it, as the copy has it.
 
 | Where | What it says |
 |---|---|
-| Every page | The site (WebSite), published by an Organization of the same name whose logo is `site.logo`'s picture or else the mark (`SITE_LOGO`, `/icon-512.png`), its maker (Person) and, when `REPO_URL` is set, the template's code (SoftwareSourceCode) |
+| Every page | The site (WebSite), published by an Organization of the same name whose logo is `site.logo`'s picture or else the mark (`SITE_LOGO`, `/icon-512.png`), its maker (Person, under the `@id` the maker's own site gives her, `MAKER.id`, so the two sites' graphs join) and, when `REPO_URL` is set, the template's code (SoftwareSourceCode) |
 | Each designed page | A WebPage (or an AboutPage, a ContactPage or a CollectionPage), with its title, description, picture (`meta.<page>.image`, the site's, or its card) and language; below the top level (`/resources/ingredients`), a breadcrumb trail through the page above it, named as the link back to it is |
 | Pages with questions (`/questions`, `/pricing`) | FAQPage, read from the published answers, so a hidden question is left out |
 | `/blog`, `/changelog`, category and tag pages | A CollectionPage whose main entity is the Blog or the list of posts, with a breadcrumb trail: a category or tag page below the blog, the changelog below the home page |
