@@ -207,29 +207,35 @@ function HomepageMap({ T, content }: Props) {
 }
 
 /** Blog half: a Post opened as a page in Notion on the left, the post page it
- *  becomes on the right. Each property is wired to its rendered spot; the
- *  Published tick (the gate) has no wire, which is the point of the caption. */
+ *  becomes on the right. The content is the demo's real "Why Dogs Are Good"
+ *  post. Each property is wired to its rendered spot; the Published tick (the
+ *  gate) and the Slug (the URL) have no wire. */
 const POST_X1 = 45.9
 const POST_LINES: { wire: Wire; y1: number; x2: number; y2: number }[] = [
-  { wire: "purple", y1: 17.1, x2: 56.2, y2: 20.8 },
-  { wire: "teal", y1: 29.2, x2: 56.2, y2: 28.9 },
-  { wire: "green", y1: 34.7, x2: 56.2, y2: 35.9 },
-  { wire: "orange", y1: 39.1, x2: 56.2, y2: 42.9 },
-  { wire: "red", y1: 43.6, x2: 56.2, y2: 49.9 },
-  { wire: "pink", y1: 51.7, x2: 56.2, y2: 64.3 },
+  { wire: "purple", y1: 17.1, x2: 56.2, y2: 20.9 },
+  { wire: "teal", y1: 32.9, x2: 56.2, y2: 29.6 },
+  { wire: "orange", y1: 37.4, x2: 56.2, y2: 47.4 },
+  { wire: "red", y1: 41.9, x2: 56.2, y2: 54.5 },
+  { wire: "pink", y1: 51.8, x2: 56.2, y2: 68.9 },
 ]
 
 function BlogMap({ T, content }: Props) {
   const value = (key: string, fallback: string) => slotText(content, key, fallback)
-  const title = value("features.mirror.post.title", "Introducing generic")
-  const body = value("features.mirror.post.body", "We make plain things and sell them plainly. The label says what is inside; the price says what it costs; the small print is large.")
-  const heading = value("features.mirror.post.heading", "What is on the shelf")
-  const bullet1 = value("features.mirror.post.bullet1", "Drink, corn flakes, shrimp, coffee, instant noodles and food. One of each, done properly.")
-  const bullet2 = value("features.mirror.post.bullet2", "Each with its ingredients on the side and its price on the front.")
-  const author = value("features.mirror.post.author", "Pat Generic")
-  const initials = value("features.mirror.post.initials", "PG")
+  const title = value("features.mirror.post.title", "Why Dogs Are Good")
+  const slug = value("features.mirror.post.slug", "/why-dogs-are-good")
+  const description = value("features.mirror.post.description", "Wondering why dogs are good? In this ultimate guide, we dive into the top reasons.")
   const category = value("features.mirror.post.category", "News")
-  const tags = value("features.mirror.post.tags", "News")
+  const tags = value("features.mirror.post.tags", "Business")
+  const read = value("features.mirror.post.read", "5 min read")
+  const body = value(
+    "features.mirror.post.body",
+    "In today's fast-paced world, have you ever stopped to ask yourself: why are dogs good? Whether you're a seasoned dog owner or a curious newcomer, this post is for you.",
+  )
+  const heading = value("features.mirror.post.heading", "Introduction: The Paws-itive Truth")
+  const body2 = value(
+    "features.mirror.post.body2",
+    "Let's be honest. We've all been there. You're scrolling at 2 a.m., and suddenly a dog appears on your screen. Your heart melts, and you wonder what it is about dogs.",
+  )
 
   return (
     <div>
@@ -243,7 +249,7 @@ function BlogMap({ T, content }: Props) {
             <Crumb parts={[siteName(content), value("features.mirror.db.name", "Content"), value("features.mirror.post.crumb", "Posts")]} />
             <div className="n-ui-head mt-3">
               <span className="n-ui-icon">
-                <Icon name="alien" />
+                <Icon name="dog" />
               </span>
               <span data-wire="purple" className="map-target n-ui-title mt-2 block text-head-s">
                 {title}
@@ -259,24 +265,19 @@ function BlogMap({ T, content }: Props) {
                   <span className="n-ui-check" data-green data-on />
                 </span>
               </div>
+              <div className="n-ui-prop">
+                <span className="n-ui-name text-fine">
+                  <Icon name="file-text" />
+                  {PROPS.slug}
+                </span>
+                <span className="n-ui-val truncate text-small">{slug}</span>
+              </div>
               <div data-wire="teal" className="map-target n-ui-prop">
                 <span className="n-ui-name text-fine">
-                  <Icon name="calendar-blank" />
-                  {PROPS.publishedDate}
+                  <Icon name="file-text" />
+                  {PROPS.description}
                 </span>
-                <span className="n-ui-val text-small">{value("features.mirror.post.date", "November 20, 2026")}</span>
-              </div>
-              <div data-wire="green" className="map-target n-ui-prop">
-                <span className="n-ui-name text-fine">
-                  <Icon name="users-three" />
-                  {PROPS.author}
-                </span>
-                <span className="n-ui-val text-small">
-                  <span className="n-person">
-                    <span className="n-avatar">{initials}</span>
-                    {author}
-                  </span>
-                </span>
+                <span className="n-ui-val truncate text-small">{description}</span>
               </div>
               <div data-wire="orange" className="map-target n-ui-prop">
                 <span className="n-ui-name text-fine">
@@ -284,7 +285,7 @@ function BlogMap({ T, content }: Props) {
                   {PROPS.category}
                 </span>
                 <span className="n-ui-val">
-                  <span className="n-ui-tag text-fine" data-tone="orange">
+                  <span className="n-ui-tag text-fine" data-tone="red">
                     {category}
                   </span>
                 </span>
@@ -306,29 +307,26 @@ function BlogMap({ T, content }: Props) {
                 {body}
               </p>
               <p className="n-body-h text-ui">{heading}</p>
-              <ul className="n-body-list text-small">
-                <li>{bullet1}</li>
-                <li>{bullet2}</li>
-              </ul>
+              <p>{body2}</p>
             </div>
           </div>
 
           {/* the post page that Post becomes */}
-          <SiteFrame host={value("features.mirror.post.host", "your-site.example/blog/introducing-generic")}>
+          <SiteFrame host={value("features.mirror.post.host", "your-site.example/blog/why-dogs-are-good")}>
             <div aria-hidden="true">
               <div className="n-c-gray flex h-[44px] w-[44px] items-center text-head-l leading-none">
-                <Icon name="alien" />
+                <Icon name="dog" />
               </div>
               <Target wire="purple" className="title-slab title-display mt-2 block text-head-m">
                 {title}
               </Target>
+              <Target wire="teal" className="mt-3 block text-lead leading-relaxed text-ink">
+                {description}
+              </Target>
               <div className="mt-4 border-b border-line pb-3">
-                <Target wire="teal" className="block">
-                  <PropertyRow name={PROPS.published}>{value("features.mirror.post.meta", "20 November 2026 · 3 min read")}</PropertyRow>
-                </Target>
-                <Target wire="green" className="block">
-                  <PropertyRow name={PROPS.author}>{author}</PropertyRow>
-                </Target>
+                <PropertyRow name={PROPS.published}>
+                  <span className="text-sub">{read}</span>
+                </PropertyRow>
                 <Target wire="orange" className="block">
                   <PropertyRow name={PROPS.category}>
                     <Tag color="orange">{category}</Tag>
@@ -344,20 +342,7 @@ function BlogMap({ T, content }: Props) {
                 {body}
               </Target>
               <p className="title-slab mt-4 text-head-s">{heading}</p>
-              <ul className="mt-2 space-y-1 text-body leading-relaxed text-ink">
-                <li className="flex gap-2">
-                  <span aria-hidden="true" className="text-sub">
-                    •
-                  </span>
-                  {bullet1}
-                </li>
-                <li className="flex gap-2">
-                  <span aria-hidden="true" className="text-sub">
-                    •
-                  </span>
-                  {bullet2}
-                </li>
-              </ul>
+              <p className="mt-2 text-body leading-relaxed text-ink">{body2}</p>
             </div>
           </SiteFrame>
         </div>

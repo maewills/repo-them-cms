@@ -34,10 +34,10 @@ describe("the /features side-by-side section", () => {
     // the homepage half's right side is the real headline row, twice (row + render)
     const hero = within(s!).getAllByText("everything you need, nothing you don't")
     expect(hero.length).toBeGreaterThanOrEqual(2)
-    // the blog half's depiction: the post, its author, and its body
-    expect(s!.textContent).toContain("Introducing generic")
-    expect(s!.textContent).toContain("Pat Generic")
-    expect(s!.textContent).toContain("What is on the shelf")
+    // the blog half's depiction: the real "Why Dogs Are Good" post
+    expect(s!.textContent).toContain("Why Dogs Are Good")
+    expect(s!.textContent).toContain("Business")
+    expect(s!.textContent).toContain("Introduction: The Paws-itive Truth")
   })
 
   test("on a connected database with no wording, the worded examples hide", () => {
@@ -45,7 +45,7 @@ describe("the /features side-by-side section", () => {
     const s = section(el)
     expect(s).not.toBeNull()
     // the structure stays, but the example words are gone (slots hide)
-    expect(s!.textContent).not.toContain("Introducing generic")
+    expect(s!.textContent).not.toContain("Why Dogs Are Good")
     expect(s!.textContent).not.toContain("everything you need, nothing you don't")
     expect(s!.textContent).not.toContain("site copy, every word a row")
   })

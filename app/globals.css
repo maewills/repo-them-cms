@@ -1187,42 +1187,14 @@
   border-color: #2f9e68;
   background: #2f9e68;
 }
-/* a Person property, as Notion draws one: a small round avatar with the
-   person's initials, then their name */
-.n-person {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-.n-avatar {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 18px;
-  height: 18px;
-  border-radius: 9999px;
-  background: #e3e2e0;
-  color: #32302c;
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-}
-/* a Notion page's body, below its properties: a paragraph, a heading and a
-   bulleted list, in Notion's ink */
+/* a Notion page's body, below its properties: paragraphs and a heading, in
+   Notion's ink */
 .n-body > * + * {
   margin-top: 8px;
 }
 .n-body-h {
   font-weight: 600;
   color: var(--n-ink);
-}
-.n-body-list {
-  list-style: disc;
-  padding-left: 18px;
-  color: var(--n-ink);
-}
-.n-body-list > * + * {
-  margin-top: 4px;
 }
 
 /* The side-by-side mapping diagram (components/sections/template/
