@@ -1067,24 +1067,35 @@
   background: var(--n-paper);
   border-color: #e6e4e0;
 }
-/* the page's title, as Notion sets it: its icon in a tinted square, then the
-   name in Notion's heavy near-black */
+/* the top of a Notion page: its icon standing above the title (as Notion
+   shows an icon-type page icon, with no background), then the name in
+   Notion's heavy near-black */
 .n-ui-head {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  display: block;
 }
 .n-ui-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  border-radius: var(--r-text);
-  font-size: 15px;
-  color: var(--n-ink);
+  display: block;
+  font-size: 30px;
+  line-height: 1;
+  color: var(--n-icon);
+}
+.n-ui-icon svg {
+  display: block;
+}
+.n-ui-icon[data-tone="blue"] {
+  color: #2b6ca3;
+}
+.n-ui-icon[data-tone="orange"] {
+  color: #b35b17;
+}
+.n-ui-icon[data-tone="green"] {
+  color: #3a7f52;
+}
+.n-ui-icon[data-tone="red"] {
+  color: #b3402e;
 }
 .n-ui-title {
+  margin-top: 8px;
   font-weight: 700;
   letter-spacing: -0.01em;
   color: var(--n-ink);
@@ -1138,14 +1149,9 @@
   background: #e3e2e0;
   color: #32302c;
 }
-.n-ui-icon[data-tone="blue"] {
-  background: #d3e5ef;
-}
-.n-ui-icon[data-tone="orange"] {
-  background: #fadec9;
-}
-.n-ui-icon[data-tone="green"] {
-  background: #dbeddb;
+.n-ui-tag[data-tone="red"] {
+  background: #ffe2dd;
+  color: #5d1715;
 }
 /* Notion's checkbox: an empty square with a grey edge, filled Notion blue
    with a white tick when it is ticked */
