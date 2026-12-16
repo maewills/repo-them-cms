@@ -9,7 +9,6 @@ import { ThemeSelect } from "@/components/ui/theme-switch"
 import { siteMenus, type FooterColumn } from "@/lib/menus"
 import type { SiteLogo } from "@/lib/share"
 import { MAKER, PRODUCT_HUNT_URL, REPO_URL, TEMPLATE_NAME } from "@/lib/site"
-import { fromNotion } from "@/lib/slots"
 import { outsideLink } from "@/lib/outside"
 
 /**
@@ -49,11 +48,11 @@ export function SiteFooter({
   const name = siteName(content)
   const renamed = name.trim().toLowerCase() !== TEMPLATE_NAME.toLowerCase()
   const linkClass = "inline-flex min-h-target min-w-target items-center text-ui text-sub tone hover:text-ink"
-  // the maker's Product Hunt launch card: the row's own Link, else the
-  // template's address. A fork clears PRODUCT_HUNT_URL and leaves the row
-  // unticked, so `showPH` is false and the card is gone.
+  // the Product Hunt launch card: the row's own Link, else the template's
+  // address. The card is always in the footer; a fork takes it away by
+  // clearing PRODUCT_HUNT_URL (and the cta row's own link).
   const phHref = slotHref(content, "footer.ph.cta", PRODUCT_HUNT_URL)
-  const showPH = fromNotion(content) && !slotHidden(content, "footer.ph.title") && Boolean(phHref)
+  const showPH = Boolean(phHref)
 
   return (
     <footer className="mt-12 bg-page">
@@ -143,14 +142,11 @@ export function SiteFooter({
           </div>
         </div>
 
-        {/* The template's own Product Hunt launch, laid out like Product
-            Hunt's own embed card: the thumbnail, the product title, a line and
-            the Product Hunt pill (its brand coral, #ff6154, the same in every
-            look as a brand mark is — like Notion's badge and the goods). It is
-            maker-specific, like the service counter and the star card, so it
-            is gated to the maker's connected site: `fromNotion` keeps it off
-            the starter, and a ticked `footer.ph.title` row turns it on (a
-            fork's row is seeded unticked, so a copy stays a generic site). The
+        {/* The Product Hunt launch card, laid out like Product Hunt's own
+            embed: the thumbnail, the product title, a line and the Product
+            Hunt pill (its brand coral, #ff6154, the same in every look as a
+            brand mark is — like Notion's badge and the goods). It is always in
+            the footer; a fork takes it away by clearing PRODUCT_HUNT_URL. The
             thumbnail is the site's own mark, not Product Hunt's hotlinked
             image: that file is a third-party host the CSP forbids. */}
         {showPH ? (
