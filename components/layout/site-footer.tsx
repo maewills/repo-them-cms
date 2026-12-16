@@ -2,13 +2,15 @@ import Link from "next/link"
 
 import { CookieSettingsLink } from "@/components/layout/cookie-settings-link"
 import { NewsletterForm } from "@/components/layout/newsletter-form"
-import { makeT, pickCopy, plainText, siteDescriptor, siteName, slotHidden, type SiteCopy } from "@/components/system/notion-text"
+import { makeT, pickCopy, plainText, siteDescriptor, siteName, slotHidden, slotHref, type SiteCopy } from "@/components/system/notion-text"
 import { Label, SiteMark, Stripe, Wordmark } from "@/components/ui/label"
+import { ButtonLink } from "@/components/ui/button"
 import { makerTitle } from "@/components/sections/service-counter"
 import { ThemeSelect } from "@/components/ui/theme-switch"
 import { siteMenus, type FooterColumn } from "@/lib/menus"
 import type { SiteLogo } from "@/lib/share"
-import { MAKER, REPO_URL, TEMPLATE_NAME } from "@/lib/site"
+import { MAKER, PRODUCT_HUNT_URL, REPO_URL, TEMPLATE_NAME } from "@/lib/site"
+import { fromNotion } from "@/lib/slots"
 import { outsideLink } from "@/lib/outside"
 
 /**
@@ -48,6 +50,11 @@ export function SiteFooter({
   const name = siteName(content)
   const renamed = name.trim().toLowerCase() !== TEMPLATE_NAME.toLowerCase()
   const linkClass = "inline-flex min-h-target min-w-target items-center text-ui text-sub tone hover:text-ink"
+  // the maker's Product Hunt launch card: the row's own Link, else the
+  // template's address. A fork clears PRODUCT_HUNT_URL and leaves the row
+  // unticked, so `showPH` is false and the card is gone.
+  const phHref = slotHref(content, "footer.ph.cta", PRODUCT_HUNT_URL)
+  const showPH = fromNotion(content) && !slotHidden(content, "footer.ph.title") && Boolean(phHref)
 
   return (
     <footer className="mt-12 bg-page">
@@ -136,6 +143,39 @@ export function SiteFooter({
             </ul>
           </div>
         </div>
+
+        {/* The template's own Product Hunt launch. It is maker-specific, like
+            the service counter and the star card, so it is gated to the
+            maker's connected site: `fromNotion` keeps it off the starter, and
+            a ticked `footer.ph.title` row turns it on (a fork's row is seeded
+            unticked, so a copy stays a generic site). No Product Hunt badge
+            artwork or hotlinked image: the mark is the site's own and the
+            link goes out, per the no-third-party-hosts rule. */}
+        {showPH ? (
+          <section
+            aria-labelledby="footer-ph-title"
+            className="mb-12 flex flex-col gap-5 rounded-panel bg-panel p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8"
+          >
+            <div className="flex items-start gap-4">
+              <SiteMark logo={logo} className="h-10 w-10 shrink-0" />
+              <div>
+                <h2 id="footer-ph-title" className="title-slab text-head-s">
+                  <T k="footer.ph.title">on Product Hunt</T>
+                </h2>
+                <p className="mt-1 max-w-measure text-ui leading-relaxed text-sub">
+                  <T k="footer.ph.body">
+                    A Notion-powered CMS and Next.js starter template. If it is useful to you, a vote helps the next person find it.
+                  </T>
+                </p>
+              </div>
+            </div>
+            <ButtonLink href={phHref} tone="accent" className="shrink-0">
+              <T k="footer.ph.cta" words>
+                Check it out on Product Hunt
+              </T>
+            </ButtonLink>
+          </section>
+        ) : null}
 
         <div className="flex flex-col gap-6 border-t border-line pt-8 sm:flex-row sm:items-start sm:justify-between">
           <div className="max-w-2xl space-y-2.5">

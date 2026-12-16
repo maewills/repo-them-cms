@@ -99,6 +99,17 @@ export const NOTION_TEMPLATE_URL = "https://www.notion.so/4236f6ccb2c18175b890e0
  */
 export const DEMO_URL = "https://repo-them.denot.app"
 
+/**
+ * The template's own Product Hunt launch, for the footer's launch card. Like
+ * DEMO_URL, it is the maker's own public address, named once here; a fork
+ * clears it (and leaves the `footer.ph.*` rows unticked in Notion), so the
+ * card shows on the maker's site alone. The card never carries Product Hunt's
+ * own badge artwork or a hotlinked image: that would be a third-party host
+ * (the CSP and tests/third-parties.test.mjs forbid it), so the card wears the
+ * site's own mark and links out to the launch.
+ */
+export const PRODUCT_HUNT_URL = "https://www.producthunt.com/products/repo-them"
+
 /** The two settings the Deploy button asks for: the only ones a site needs.
  *  Vercel makes every setting the button names required, so anything
  *  optional is left to the project's settings afterwards. */
