@@ -1045,6 +1045,137 @@
   }
 }
 
+/* The Notion side of /features' side-by-side (components/sections/template/
+   side-by-side.tsx): a faithful picture of Notion's own interface, so a
+   reader knows at a glance it is the Notion they use, not a drawing of it.
+   Like the brand-colour swatches in the services' picture and the look
+   previews in the footer's switch, these are another product's own colours,
+   shown the way it shows them. So this skin is a depiction: the same in
+   every look (Notion's light interface, set in the system UI font it uses,
+   fetched from nobody), and decoration (the whole block is aria-hidden).
+   Its own colours live here, out of the tokens, exactly because they must
+   NOT follow the reader's look; the mono and dark picture filters leave it
+   be (it is divs, and its icons are grey, so grey either way). */
+[data-notion] {
+  --n-ink: #37352f;
+  --n-sub: #7b7a77;
+  --n-icon: #9b9a97;
+  --n-line: #eceae6;
+  --n-paper: #ffffff;
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  color: var(--n-ink);
+  background: var(--n-paper);
+  border-color: #e6e4e0;
+}
+/* the page's title, as Notion sets it: its icon in a tinted square, then the
+   name in Notion's heavy near-black */
+.n-ui-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.n-ui-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--r-text);
+  font-size: 15px;
+  color: var(--n-ink);
+}
+.n-ui-title {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--n-ink);
+}
+/* a property: its type-icon and grey name on the left, its value on the
+   right, as Notion lays a page's properties out */
+.n-ui-prop {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  min-height: 28px;
+}
+.n-ui-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--n-sub);
+}
+.n-ui-name svg {
+  color: var(--n-icon);
+}
+.n-ui-val {
+  min-width: 0;
+  color: var(--n-ink);
+}
+/* a select or multi-select value: Notion's pill, pastel ground and a darker
+   ink of the same hue */
+.n-ui-tag {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  border-radius: var(--r-text);
+  padding: 2px 8px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.n-ui-tag[data-tone="blue"] {
+  background: #d3e5ef;
+  color: #183347;
+}
+.n-ui-tag[data-tone="orange"] {
+  background: #fadec9;
+  color: #49290a;
+}
+.n-ui-tag[data-tone="green"] {
+  background: #dbeddb;
+  color: #1c3829;
+}
+.n-ui-tag[data-tone="gray"] {
+  background: #e3e2e0;
+  color: #32302c;
+}
+.n-ui-icon[data-tone="blue"] {
+  background: #d3e5ef;
+}
+.n-ui-icon[data-tone="orange"] {
+  background: #fadec9;
+}
+.n-ui-icon[data-tone="green"] {
+  background: #dbeddb;
+}
+/* Notion's checkbox: an empty square with a grey edge, filled Notion blue
+   with a white tick when it is ticked */
+.n-ui-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--r-text);
+  border: 1.5px solid #c7c5bf;
+  background: var(--n-paper);
+}
+.n-ui-check[data-on] {
+  border-color: #2383e2;
+  background: #2383e2;
+}
+.n-ui-check[data-on]::after {
+  content: "";
+  width: 8px;
+  height: 4px;
+  margin-top: -2px;
+  border-left: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+  transform: rotate(-45deg);
+}
+.n-ui-rows > * + * {
+  border-top: 1px solid var(--n-line);
+}
+
 /* a question's plus becomes a minus when it opens */
 details[open] .faq-plus {
   transform: translateX(-50%) scaleY(0);

@@ -1,7 +1,8 @@
 import type React from "react"
 
-import { plainText, slotText, type SiteCopy, type T } from "@/components/system/notion-text"
-import { buttonClass } from "@/components/ui/button"
+import { slotText, type SiteCopy, type T } from "@/components/system/notion-text"
+import { Icon } from "@/components/ui/icon"
+import { type IconName } from "@/lib/icons"
 import { PROPS, type Kind } from "@/lib/notion/schema"
 
 import { MarketingSection, SectionHead } from "../marketing"
@@ -9,17 +10,31 @@ import { MarketingSection, SectionHead } from "../marketing"
 /**
  * The template's claim, shown rather than told: a row in Notion on the left,
  * and the very thing it draws on this site on the right. It sits on
- * /features, the one page that describes the template. Every word is a slot
- * under `features.mirror.*`; the paired visuals are decoration (aria-hidden),
- * so a screen reader hears each pair's heading and its one-line caption, not
- * the mock-up twice.
+ * /features, the one page that describes the template.
  *
- * The headline pair is live: its right side reads the real `home.hero.title`
- * row, so the picture is the site, not a drawing of it. The post and plan
- * pairs are worded examples of the mechanism, like the rest of this page.
+ * The left side is a faithful picture of Notion's own interface — a database
+ * row opened as a page: its icon and title, then its properties, a Kind and
+ * a Category as Notion's pastel select pills, Published as Notion's blue
+ * checkbox, Text and Price as plain values, each with its grey type-icon and
+ * name. It is drawn in Notion's own light colours (`[data-notion]` in
+ * app/globals.css), the same in every look, so a reader knows it for Notion
+ * at a glance. The right side is the very thing that row draws, in a browser
+ * frame and in the site's own look.
+ *
+ * Every editorial word is a slot under `features.mirror.*`; a property's name
+ * is Notion's own, from the schema (PROPS), as how-it-works.tsx shows them,
+ * so what is printed here is the database's real column, not a renamable
+ * label. The paired visuals are decoration (aria-hidden), so a screen reader
+ * hears each pair's heading and its one-line caption, not the mock-up twice.
+ *
+ * The headline pair is live: its Text value and the right side both read the
+ * real `home.hero.title` row, so the picture is the site, not a drawing of
+ * it. The post and plan pairs are worded examples of the mechanism, like the
+ * rest of this page.
  */
 
 type Props = { T: T; content: SiteCopy }
+type Tone = "blue" | "orange" | "green" | "gray"
 
 /** Notion's own names for the Kinds shown, held to the schema so a rename
  *  fails the type-check here, as it does in how-it-works.tsx. */
@@ -27,36 +42,52 @@ const COPY: Kind = "Site Copy"
 const POST: Kind = "Post"
 const PLAN: Kind = "Plan"
 
-/** A tick drawn from two sides of a small box, as the "tick Published" step
- *  draws it (how-it-works.tsx): no icon, no emoji. */
-function Tick() {
+/** A property as Notion lays it out in an opened row: its grey type-icon and
+ *  name on the left, its value on the right. */
+function Prop({ icon, name, children }: { icon: IconName; name: string; children: React.ReactNode }) {
   return (
-    <span className="flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-text bg-btn">
-      <span className="h-[5px] w-[9px] -translate-y-px -rotate-45 border-b-2 border-l-2 border-btn-ink" />
+    <div className="n-ui-prop py-2 text-small">
+      <span className="n-ui-name">
+        <Icon name={icon} />
+        {name}
+      </span>
+      <span className="n-ui-val truncate">{children}</span>
+    </div>
+  )
+}
+
+/** A Notion select value: its pastel pill. */
+function Tag({ tone, children }: { tone: Tone; children: React.ReactNode }) {
+  return (
+    <span className="n-ui-tag text-fine" data-tone={tone}>
+      {children}
     </span>
   )
 }
 
-/** The Notion side of a pair: a row as Notion shows it. Its Kind, its
- *  Published tick, and the one or two properties that matter, each named. */
-function NotionRow({ kind, fields }: { kind: Kind; fields: { name: React.ReactNode; value: React.ReactNode }[] }) {
+/**
+ * The Notion side: a database row opened as a page, as Notion draws it. Its
+ * icon and title, then its properties. Always a ticked Published checkbox,
+ * since the right side shows what a ticked row makes.
+ */
+function NotionRow({ kind, tone, title, children }: { kind: Kind; tone: Tone; title: React.ReactNode; children: React.ReactNode }) {
   return (
-    <div className="rounded-card border border-line bg-panel p-4 sm:p-5">
-      <div className="flex items-center justify-between gap-3">
-        <span className="rounded-full bg-wash px-2.5 py-0.5 text-fine font-semibold text-ink">{kind}</span>
-        <span className="flex items-center gap-1.5 text-fine text-sub">
-          {PROPS.published}
-          <Tick />
+    <div data-notion className="rounded-card border p-4 sm:p-5">
+      <div className="n-ui-head">
+        <span className="n-ui-icon" data-tone={tone}>
+          <Icon name="file-text" />
         </span>
+        <span className="n-ui-title text-lead truncate">{title}</span>
       </div>
-      <dl className="mt-3 space-y-2.5">
-        {fields.map((field, i) => (
-          <div key={i} className="grid grid-cols-[72px_minmax(0,1fr)] gap-3 border-t border-line pt-2.5 text-small">
-            <dt className="font-semibold text-sub">{field.name}</dt>
-            <dd className="min-w-0 break-words text-ink">{field.value}</dd>
-          </div>
-        ))}
-      </dl>
+      <div className="n-ui-rows mt-3">
+        <Prop icon="tag" name={PROPS.kind}>
+          <Tag tone={tone}>{kind}</Tag>
+        </Prop>
+        <Prop icon="check-circle" name={PROPS.published}>
+          <span className="n-ui-check" data-on />
+        </Prop>
+        {children}
+      </div>
     </div>
   )
 }
@@ -90,8 +121,8 @@ function Arrow() {
 }
 
 export function TemplateSideBySide({ T, content }: Props) {
-  // the live homepage headline: the same row the home page reads, so the
-  // right side of the first pair is the site itself
+  // the live homepage headline: the same row the home page reads, so both the
+  // Text value on the left and the whole right side are the site itself
   const heroTitle = slotText(content, "home.hero.title", "everything you need, nothing you don't")
 
   const pairs: { key: string; label: React.ReactNode; caption: React.ReactNode; notion: React.ReactNode; site: React.ReactNode }[] = [
@@ -100,13 +131,11 @@ export function TemplateSideBySide({ T, content }: Props) {
       label: <T k="features.mirror.headline.label">a headline</T>,
       caption: <T k="features.mirror.headline.caption">A Site Copy row. Its Text is the words; this very headline reads that row.</T>,
       notion: (
-        <NotionRow
-          kind={COPY}
-          fields={[
-            { name: <T k="features.mirror.field.title">Title</T>, value: <span className="text-fine text-sub">{slotText(content, "features.mirror.headline.key", "home.hero.title")}</span> },
-            { name: <T k="features.mirror.field.text">Text</T>, value: heroTitle },
-          ]}
-        />
+        <NotionRow kind={COPY} tone="blue" title={slotText(content, "features.mirror.headline.key", "home.hero.title")}>
+          <Prop icon="note-pencil" name={PROPS.text}>
+            {heroTitle}
+          </Prop>
+        </NotionRow>
       ),
       site: (
         <SiteFrame host={slotText(content, "features.mirror.headline.host", "your-site.example")}>
@@ -119,13 +148,11 @@ export function TemplateSideBySide({ T, content }: Props) {
       label: <T k="features.mirror.post.label">a post</T>,
       caption: <T k="features.mirror.post.caption">A Post row, with its date and category. Tick Published and it is on the blog.</T>,
       notion: (
-        <NotionRow
-          kind={POST}
-          fields={[
-            { name: <T k="features.mirror.field.title">Title</T>, value: slotText(content, "features.mirror.post.title", "Introducing generic") },
-            { name: <T k="features.mirror.field.category">Category</T>, value: slotText(content, "features.mirror.post.category", "News") },
-          ]}
-        />
+        <NotionRow kind={POST} tone="orange" title={slotText(content, "features.mirror.post.title", "Introducing generic")}>
+          <Prop icon="tag" name={PROPS.category}>
+            <Tag tone="gray">{slotText(content, "features.mirror.post.category", "News")}</Tag>
+          </Prop>
+        </NotionRow>
       ),
       site: (
         <SiteFrame host={slotText(content, "features.mirror.post.host", "your-site.example/blog")}>
@@ -143,13 +170,11 @@ export function TemplateSideBySide({ T, content }: Props) {
       label: <T k="features.mirror.plan.label">a plan</T>,
       caption: <T k="features.mirror.plan.caption">A Plan row, with its price and features. It draws the card on the pricing page.</T>,
       notion: (
-        <NotionRow
-          kind={PLAN}
-          fields={[
-            { name: <T k="features.mirror.field.title">Title</T>, value: slotText(content, "features.mirror.plan.name", "Standard") },
-            { name: <T k="features.mirror.field.price">Price</T>, value: slotText(content, "features.mirror.plan.price", "0") },
-          ]}
-        />
+        <NotionRow kind={PLAN} tone="green" title={slotText(content, "features.mirror.plan.name", "Standard")}>
+          <Prop icon="currency-gbp" name={PROPS.price}>
+            {slotText(content, "features.mirror.plan.price", "0")}
+          </Prop>
+        </NotionRow>
       ),
       site: (
         <SiteFrame host={slotText(content, "features.mirror.plan.host", "your-site.example/pricing")}>
@@ -159,7 +184,7 @@ export function TemplateSideBySide({ T, content }: Props) {
               <span className="title-slab text-head-l text-heading">{slotText(content, "features.mirror.plan.display", "£0")}</span>
               <span className="text-small text-sub">{slotText(content, "features.mirror.plan.note", "forever")}</span>
             </p>
-            <span className={`${buttonClass("accent")} mt-1 w-full`}>{slotText(content, "features.mirror.plan.cta", "Choose")}</span>
+            <span className="eyebrow block text-fine text-accent">{slotText(content, "features.mirror.plan.cta", "Choose")}</span>
           </div>
         </SiteFrame>
       ),
