@@ -204,6 +204,36 @@ const NOT_SLOTS: { words: string; why: string }[] = [
   // /setup's table of what a row can be: the database's own names, which
   // have to match it exactly (lib/notion/schema.ts)
   ...[...KINDS, ...Object.values(PROPS)].map((words) => ({ words, why: "a name in the Notion database" })),
+  // the /features side-by-side's Notion-grid depiction (components/sections/
+  // template/side-by-side.tsx): the view tabs, the Status column and the row
+  // keys are the database's own fixed names, drawn from code (not editable
+  // copy) so the picture reads the same on every site, connected or not
+  ...["Everything", "By Kind", "By Category", "New", "Status", "site.name", "home.hero.eyebrow", "home.hero.title", "home.lead", "home.cta.shop", "home.cta.plans"].map((words) => ({
+    words,
+    why: "a fixed name in the side-by-side's Notion-grid depiction",
+  })),
+  // the /features side-by-side's blog half depicts one fixed post ("Why Dogs
+  // Are Good"): its words are drawn from code, not editable slots, so the
+  // picture reads the same on every deployment (a connected site would read a
+  // slot's stale or blank Notion value instead). POST in that component.
+  ...[
+    "Why Dogs Are Good",
+    "why-dogs-are-good",
+    "Wondering why dogs are good? In this ultimate guide, we dive into 7 paw-sitive reasons dogs are good. Number 4 will shock you. Read on!",
+    "28 November 2026 · 2 min read",
+    "28 November 2026",
+    "Jo Regular",
+    "JR",
+    "News",
+    "Business",
+    "View details",
+    "Discussions",
+    "Add a comment",
+    "Reading time: 5 minutes",
+    "In today's fast-paced world, have you ever stopped to ask yourself: why are dogs good? Whether you're a seasoned dog owner or a curious newcomer, this post is for you. Grab a cup of coffee, get comfortable, and let's dive in.",
+    "Introduction: The Paws-itive Truth",
+    "Let's be honest. We've all been there. You're scrolling on your phone at 2 a.m., and suddenly a dog appears on your screen. Your heart melts. You smile.",
+  ].map((words) => ({ words, why: "a fixed word in the side-by-side's blog-post depiction" })),
   // a code block's language, over the code
   ...BUNDLED_LANGUAGES.map((words) => ({ words, why: "a programming language's name" })),
   // "A, B and C": the joining words of the site's language, from Intl
