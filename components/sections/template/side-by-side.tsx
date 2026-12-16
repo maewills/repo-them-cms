@@ -212,29 +212,33 @@ function HomepageMap({ T, content }: Props) {
  *  gate) and the Slug (the URL) have no wire. */
 const POST_X1 = 45.9
 const POST_LINES: { wire: Wire; y1: number; x2: number; y2: number }[] = [
-  { wire: "purple", y1: 17.1, x2: 56.2, y2: 20.9 },
-  { wire: "teal", y1: 32.9, x2: 56.2, y2: 29.6 },
-  { wire: "orange", y1: 37.4, x2: 56.2, y2: 47.4 },
-  { wire: "red", y1: 41.9, x2: 56.2, y2: 54.5 },
-  { wire: "pink", y1: 51.8, x2: 56.2, y2: 68.9 },
+  { wire: "purple", y1: 14.8, x2: 56.2, y2: 18.0 },
+  { wire: "teal", y1: 33.1, x2: 56.2, y2: 38.9 },
+  { wire: "green", y1: 37.8, x2: 56.2, y2: 44.9 },
+  { wire: "orange", y1: 41.7, x2: 56.2, y2: 51.0 },
+  { wire: "red", y1: 45.6, x2: 56.2, y2: 57.1 },
+  { wire: "pink", y1: 55.5, x2: 56.2, y2: 71.4 },
 ]
 
 function BlogMap({ T, content }: Props) {
   const value = (key: string, fallback: string) => slotText(content, key, fallback)
   const title = value("features.mirror.post.title", "Why Dogs Are Good")
   const slug = value("features.mirror.post.slug", "/why-dogs-are-good")
-  const description = value("features.mirror.post.description", "Wondering why dogs are good? In this ultimate guide, we dive into the top reasons.")
+  const description = value("features.mirror.post.description", "Wondering why dogs are good? In this ultimate guide, we dive into 7 paw-sitive reasons dogs are good. Number 4 will shock you. Read on!")
+  const date = value("features.mirror.post.date", "28 November 2026")
+  const meta = value("features.mirror.post.meta", "28 November 2026 · 2 min read")
+  const author = value("features.mirror.post.author", "Jo Regular")
+  const initials = value("features.mirror.post.initials", "JR")
   const category = value("features.mirror.post.category", "News")
   const tags = value("features.mirror.post.tags", "Business")
-  const read = value("features.mirror.post.read", "5 min read")
   const body = value(
     "features.mirror.post.body",
-    "In today's fast-paced world, have you ever stopped to ask yourself: why are dogs good? Whether you're a seasoned dog owner or a curious newcomer, this post is for you.",
+    "In today's fast-paced world, have you ever stopped to ask yourself: why are dogs good? Whether you're a seasoned dog owner or a curious newcomer, this post is for you. Grab a cup of coffee, get comfortable, and let's dive in.",
   )
   const heading = value("features.mirror.post.heading", "Introduction: The Paws-itive Truth")
   const body2 = value(
     "features.mirror.post.body2",
-    "Let's be honest. We've all been there. You're scrolling at 2 a.m., and suddenly a dog appears on your screen. Your heart melts, and you wonder what it is about dogs.",
+    "Let's be honest. We've all been there. You're scrolling on your phone at 2 a.m., and suddenly a dog appears on your screen. Your heart melts. You smile.",
   )
 
   return (
@@ -272,12 +276,31 @@ function BlogMap({ T, content }: Props) {
                 </span>
                 <span className="n-ui-val truncate text-small">{slug}</span>
               </div>
-              <div data-wire="teal" className="map-target n-ui-prop">
+              <div className="n-ui-prop">
                 <span className="n-ui-name text-fine">
                   <Icon name="file-text" />
                   {PROPS.description}
                 </span>
                 <span className="n-ui-val truncate text-small">{description}</span>
+              </div>
+              <div data-wire="teal" className="map-target n-ui-prop">
+                <span className="n-ui-name text-fine">
+                  <Icon name="calendar-blank" />
+                  {PROPS.publishedDate}
+                </span>
+                <span className="n-ui-val text-small">{date}</span>
+              </div>
+              <div data-wire="green" className="map-target n-ui-prop">
+                <span className="n-ui-name text-fine">
+                  <Icon name="users-three" />
+                  {PROPS.author}
+                </span>
+                <span className="n-ui-val text-small">
+                  <span className="n-person">
+                    <span className="n-avatar">{initials}</span>
+                    {author}
+                  </span>
+                </span>
               </div>
               <div data-wire="orange" className="map-target n-ui-prop">
                 <span className="n-ui-name text-fine">
@@ -320,13 +343,14 @@ function BlogMap({ T, content }: Props) {
               <Target wire="purple" className="title-slab title-display mt-2 block text-head-m">
                 {title}
               </Target>
-              <Target wire="teal" className="mt-3 block text-lead leading-relaxed text-ink">
-                {description}
-              </Target>
+              <p className="mt-3 text-lead leading-relaxed text-ink">{description}</p>
               <div className="mt-4 border-b border-line pb-3">
-                <PropertyRow name={PROPS.published}>
-                  <span className="text-sub">{read}</span>
-                </PropertyRow>
+                <Target wire="teal" className="block">
+                  <PropertyRow name={PROPS.published}>{meta}</PropertyRow>
+                </Target>
+                <Target wire="green" className="block">
+                  <PropertyRow name={PROPS.author}>{author}</PropertyRow>
+                </Target>
                 <Target wire="orange" className="block">
                   <PropertyRow name={PROPS.category}>
                     <Tag color="orange">{category}</Tag>

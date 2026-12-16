@@ -36,6 +36,7 @@ describe("the /features side-by-side section", () => {
     expect(hero.length).toBeGreaterThanOrEqual(2)
     // the blog half's depiction: the real "Why Dogs Are Good" post
     expect(s!.textContent).toContain("Why Dogs Are Good")
+    expect(s!.textContent).toContain("Jo Regular")
     expect(s!.textContent).toContain("Business")
     expect(s!.textContent).toContain("Introduction: The Paws-itive Truth")
   })

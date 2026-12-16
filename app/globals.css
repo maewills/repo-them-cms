@@ -1187,6 +1187,26 @@
   border-color: #2f9e68;
   background: #2f9e68;
 }
+/* a Person property, as Notion draws one: a small round avatar with the
+   person's initials, then their name */
+.n-person {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.n-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #d9c2a6;
+  color: #442f14;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
 /* a Notion page's body, below its properties: paragraphs and a heading, in
    Notion's ink */
 .n-body > * + * {
