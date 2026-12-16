@@ -142,48 +142,6 @@ export function SiteFooter({
           </div>
         </div>
 
-        {/* The Product Hunt launch card, laid out like Product Hunt's own
-            embed: the thumbnail, the product title, a line and the Product
-            Hunt pill (its brand coral, #ff6154, the same in every look as a
-            brand mark is — like Notion's badge and the goods). It is always in
-            the footer; a fork takes it away by clearing PRODUCT_HUNT_URL. The
-            thumbnail is the site's own mark, not Product Hunt's hotlinked
-            image: that file is a third-party host the CSP forbids. */}
-        {showPH ? (
-          <section
-            aria-labelledby="footer-ph-title"
-            className="mb-12 rounded-panel bg-panel p-6 sm:p-8"
-            data-product-hunt=""
-          >
-            <div className="flex items-start gap-4">
-              <SiteMark logo={logo} className="h-16 w-16 shrink-0 rounded-card" />
-              <div className="min-w-0">
-                {/* Product Hunt's embed sets its title in the system sans,
-                    not the house slab, so it keeps its caps and reads as the
-                    product's name on the card. */}
-                <h2 id="footer-ph-title" className="text-head-s font-semibold leading-tight text-ink">
-                  <T k="footer.ph.title">REPO THEM - Notion CMS</T>
-                </h2>
-                <p className="mt-1 max-w-measure text-ui leading-relaxed text-sub">
-                  <T k="footer.ph.body">A Notion-powered CMS and Next.js starter template</T>
-                </p>
-              </div>
-            </div>
-            {/* Product Hunt's coral pill, held to its brand colour in every
-                look, so it reads as the Product Hunt button it is. */}
-            <a
-              href={phHref}
-              className="press mt-4 inline-flex min-h-target items-center justify-center gap-1.5 rounded-full bg-[#ff6154] px-5 py-2 text-ui font-semibold leading-tight text-white hover:bg-[#e8503f]"
-              {...outsideLink(phHref)}
-            >
-              <T k="footer.ph.cta" words>
-                Check it out on Product Hunt
-              </T>
-              <span aria-hidden="true">→</span>
-            </a>
-          </section>
-        ) : null}
-
         <div className="flex flex-col gap-6 border-t border-line pt-8 sm:flex-row sm:items-start sm:justify-between">
           <div className="max-w-2xl space-y-2.5">
             <p className="small-print max-w-measure">
@@ -245,6 +203,40 @@ export function SiteFooter({
             <img src="/brand/made-for-notion-white.svg" alt="Made for Notion" width={106} height={48} className="hidden h-12 w-auto dark:block" />
           </a>
         </div>
+
+        {/* The Product Hunt launch card, under the Made for Notion badge, as
+            Product Hunt's own embed renders it: a compact card (max 500px) with
+            the thumbnail, the product title, a line and the coral Product Hunt
+            pill (#ff6154, the same in every look as a brand mark is). Its text
+            is fixed, not a Notion slot, so it reads exactly as Product Hunt's
+            embed and nothing overrides it (tests/dom/every-word.test.tsx allows
+            it). The thumbnail is the site's own mark, not Product Hunt's
+            hotlinked file, which is a third-party host the CSP forbids. A fork
+            takes the card away by clearing PRODUCT_HUNT_URL. */}
+        {showPH ? (
+          <section
+            aria-labelledby="footer-ph-title"
+            data-product-hunt=""
+            className="mt-8 max-w-[500px] rounded-card border border-[#e0e0e0] bg-white p-5 shadow-[0_2px_8px_rgba(0,0,0,0.05)]"
+          >
+            <div className="flex items-center gap-3">
+              <SiteMark logo={logo} className="h-16 w-16 shrink-0 rounded-block" />
+              <div className="min-w-0">
+                <h2 id="footer-ph-title" className="truncate text-lead font-semibold leading-tight text-[#1a1a1a]">
+                  REPO THEM - Notion CMS
+                </h2>
+                <p className="mt-1 text-small leading-snug text-[#666666]">A Notion-powered CMS and Next.js starter template</p>
+              </div>
+            </div>
+            <a
+              href={phHref}
+              className="press mt-3 inline-flex min-h-target items-center justify-center gap-1 rounded-full bg-[#ff6154] px-4 py-2 text-body font-semibold leading-snug text-white hover:bg-[#e8503f]"
+              {...outsideLink(phHref)}
+            >
+              Check it out on Product Hunt <span aria-hidden="true">→</span>
+            </a>
+          </section>
+        ) : null}
       </div>
     </footer>
   )
