@@ -41,34 +41,59 @@ type Wire = "orange" | "red" | "purple" | "green" | "teal" | "pink"
 
 /** Notion's own names for the Kinds below, held to the schema. */
 const SITE_COPY = KINDS[0] // "Site Copy"
-const POST = KINDS[2] // "Post"
 
-/** One Site Copy row, and the homepage field it feeds, share a wire's key and
- *  colour. The value is read from the real slot the key names (its fallback is
- *  the homepage's own wording, so an unconnected starter site shows the words,
- *  not the key). `site.name` is read with siteName, so its fallback is unused. */
-const ROWS: { wire: Wire; key: string; keyKey: string; fallback: string }[] = [
-  { wire: "orange", key: "site.name", keyKey: "features.mirror.map.name", fallback: "repo them" },
-  { wire: "red", key: "home.hero.eyebrow", keyKey: "features.mirror.map.eyebrow", fallback: "generic, on purpose" },
-  { wire: "purple", key: "home.hero.title", keyKey: "features.mirror.map.title", fallback: "everything you need, nothing you don't" },
-  { wire: "green", key: "home.lead", keyKey: "features.mirror.map.lead", fallback: "Plain products with plain labels, and plain plans to go with them." },
-  { wire: "teal", key: "home.cta.shop", keyKey: "features.mirror.map.shop", fallback: "Shop the shelf" },
-  { wire: "pink", key: "home.cta.plans", keyKey: "features.mirror.map.plans", fallback: "See the plans" },
+/**
+ * One Site Copy row, and the homepage field it feeds, share a wire's colour.
+ * `key` is the row's Title in the grid — the slot's own name, a fixed
+ * identifier (a database column name, like PROPS/KINDS, not editable copy, so
+ * it is drawn from code and allowlisted in every-word, which is why the panel
+ * is never blank on a connected site). The Text column is the live value the
+ * key names, read with the real slot, so the grid is the running site; its
+ * fallback is the homepage's own wording for the unconnected starter site.
+ * `site.name` is read with siteName, so its fallback is unused.
+ */
+const ROWS: { wire: Wire; key: string; fallback: string }[] = [
+  { wire: "orange", key: "site.name", fallback: "repo them" },
+  { wire: "red", key: "home.hero.eyebrow", fallback: "generic, on purpose" },
+  { wire: "purple", key: "home.hero.title", fallback: "everything you need, nothing you don't" },
+  { wire: "green", key: "home.lead", fallback: "Plain products with plain labels, and plain plans to go with them." },
+  { wire: "teal", key: "home.cta.shop", fallback: "Shop the shelf" },
+  { wire: "pink", key: "home.cta.plans", fallback: "See the plans" },
 ]
 
-/** The Notion breadcrumb above a database or page. */
-function Crumb({ parts }: { parts: React.ReactNode[] }) {
-  return (
-    <p className="db-crumb text-fine">
-      <Icon name="grid-four" />
-      {parts.map((part, i) => (
-        <span key={i} className="flex items-center gap-1.5">
-          {i ? <span aria-hidden="true">/</span> : null}
-          {part}
-        </span>
-      ))}
-    </p>
-  )
+/** The database's own column names and the grid's view tabs: fixed words, the
+ *  Notion UI's own, drawn from code and allowlisted in every-word (like the
+ *  Kind and property names), so the grid reads the same on every site. */
+const GRID = { everything: "Everything", byKind: "By Kind", byCategory: "By Category", newRow: "New", status: "Status", published: "Published" }
+
+/**
+ * The blog half depicts one fixed post — the demo's "Why Dogs Are Good" — to
+ * show how a Post row becomes its own page. Like the grid's column names, this
+ * is a FIXED depiction, drawn from code (not editable slots) and allowlisted in
+ * every-word. It was slots once (`features.mirror.post.*`), but a connected site
+ * reads the slot's Notion value over the code's, so a copy whose rows still said
+ * the old placeholder showed that, not this post, and a blank row showed
+ * nothing: the picture must read the same on every deployment, so it is code.
+ * The grid depicts the Notion UI for the Status/check cells; here n-ui-* draw
+ * Notion's page view, and PropertyRow/Tag the site's rendered post.
+ */
+const POST = {
+  title: "Why Dogs Are Good",
+  slug: "/why-dogs-are-good",
+  description: "Wondering why dogs are good? In this ultimate guide, we dive into 7 paw-sitive reasons dogs are good. Number 4 will shock you. Read on!",
+  date: "28 November 2026",
+  meta: "28 November 2026 · 2 min read",
+  author: "Jo Regular",
+  initials: "JR",
+  category: "News",
+  tags: "Business",
+  viewDetails: "View details",
+  discussions: "Discussions",
+  comment: "Add a comment…",
+  readingTime: "Reading time: 5 minutes.",
+  body: "In today's fast-paced world, have you ever stopped to ask yourself: why are dogs good? Whether you're a seasoned dog owner or a curious newcomer, this post is for you. Grab a cup of coffee, get comfortable, and let's dive in.",
+  heading: "Introduction: The Paws-itive Truth",
+  body2: "Let's be honest. We've all been there. You're scrolling on your phone at 2 a.m., and suddenly a dog appears on your screen. Your heart melts. You smile.",
 }
 
 /** The browser chrome the site side sits in. The address is a generic
@@ -119,14 +144,14 @@ function Wires({ lines, x1 }: { lines: { wire: Wire; y1: number; x2: number; y2:
 
 /** Homepage half: the Site Copy database on the left, the homepage it draws on
  *  the right. Wires tuned to the lg layout. */
-const SITE_X1 = 44.6
+const SITE_X1 = 53.4
 const SITE_LINES: { wire: Wire; y1: number; x2: number; y2: number }[] = [
-  { wire: "orange", y1: 27.8, x2: 71.8, y2: 27.7 },
-  { wire: "red", y1: 40.0, x2: 71.0, y2: 36.0 },
-  { wire: "purple", y1: 52.3, x2: 56.0, y2: 48.3 },
-  { wire: "green", y1: 64.6, x2: 58.2, y2: 61.3 },
-  { wire: "teal", y1: 76.9, x2: 65.1, y2: 71.8 },
-  { wire: "pink", y1: 89.2, x2: 77.1, y2: 71.8 },
+  { wire: "orange", y1: 36.2, x2: 74.7, y2: 20.4 },
+  { wire: "red", y1: 45.3, x2: 73.9, y2: 30.4 },
+  { wire: "purple", y1: 54.5, x2: 61.4, y2: 45.2 },
+  { wire: "green", y1: 63.7, x2: 61.4, y2: 63.3 },
+  { wire: "teal", y1: 72.9, x2: 68.0, y2: 79.0 },
+  { wire: "pink", y1: 82.1, x2: 80.0, y2: 79.0 },
 ]
 
 function HomepageMap({ T, content }: Props) {
@@ -137,31 +162,62 @@ function HomepageMap({ T, content }: Props) {
         <T k="features.mirror.site.label">site copy, every word a row</T>
       </p>
       <div className="relative">
-        <div className="grid items-center gap-6 lg:grid-cols-2 lg:gap-24">
-          {/* the Notion database */}
-          <div data-notion aria-hidden="true" className="rounded-card border p-4 sm:p-5">
-            <Crumb parts={[siteName(content), value("features.mirror.db.name", "Content")]} />
-            <div className="db-head mt-3 flex items-center justify-between gap-3 pb-2.5">
-              <span className="flex items-center gap-2">
+        <div className="grid items-center gap-6 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
+          {/* the Notion database, in its table ("Everything") view */}
+          <div data-notion aria-hidden="true" className="overflow-hidden rounded-card border p-4 sm:p-5">
+            <div className="n-grid-bar text-fine">
+              <span className="n-grid-tab" data-active>
                 <Icon name="grid-four" />
-                <span className="n-ui-title text-ui">{SITE_COPY}</span>
+                {GRID.everything}
               </span>
-              <span className="n-ui-name text-fine">{PROPS.published}</span>
+              <span className="n-grid-tab">{GRID.byKind}</span>
+              <span className="n-grid-tab">{GRID.byCategory}</span>
+              <span className="n-grid-tools">
+                <Icon name="magnifying-glass" />
+                <span className="n-grid-new">{GRID.newRow}</span>
+              </span>
             </div>
-            <div className="db-rows mt-1">
-              {ROWS.map((row) => (
-                <div key={row.wire} data-wire={row.wire} className="db-row text-small">
-                  <span className="db-wire" />
-                  <span className="min-w-0">
-                    <span className="db-key block truncate text-fine">{value(row.keyKey, row.key)}</span>
-                    <span className="db-val block truncate">{row.key === "site.name" ? siteName(content) : value(row.key, row.fallback)}</span>
-                  </span>
-                  <span className="n-ui-tag text-fine" data-tone="gray">
-                    {SITE_COPY}
-                  </span>
-                  <span className="n-ui-check" data-green data-on />
-                </div>
-              ))}
+            <div className="n-grid-scroll">
+              <div className="n-grid-head mt-3 text-fine">
+                <span />
+                <span className="n-grid-colname">
+                  <Icon name="grid-four" />
+                  {PROPS.kind}
+                </span>
+                <span className="n-grid-colname n-grid-order" aria-hidden="true">
+                  #
+                </span>
+                <span className="n-grid-colname">Aa {PROPS.title}</span>
+                <span className="n-grid-colname">
+                  <Icon name="file-text" />
+                  {PROPS.text}
+                </span>
+                <span className="n-grid-colname">
+                  <Icon name="check-circle" />
+                </span>
+                <span className="n-grid-colname">
+                  <Icon name="circle-half" />
+                  {GRID.status}
+                </span>
+              </div>
+              <div className="n-grid-rows mt-1 text-small">
+                {ROWS.map((row) => (
+                  <div key={row.wire} data-wire={row.wire} className="n-grid-row">
+                    <span className="n-grid-wire" />
+                    <span className="n-ui-tag text-fine" data-tone="gray">
+                      {SITE_COPY}
+                    </span>
+                    <span className="n-grid-order text-fine" />
+                    <span className="n-grid-cell n-grid-title">
+                      <Icon name="file-text" />
+                      <span className="truncate">{row.key}</span>
+                    </span>
+                    <span className="n-grid-text truncate">{row.key === "site.name" ? siteName(content) : value(row.key, row.fallback)}</span>
+                    <span className="n-ui-check" data-on />
+                    <span className="n-status text-fine">{GRID.published}</span>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
 
@@ -207,40 +263,25 @@ function HomepageMap({ T, content }: Props) {
 }
 
 /** Blog half: a Post opened as a page in Notion on the left, the post page it
- *  becomes on the right. The content is the demo's real "Why Dogs Are Good"
- *  post. Each property is wired to its rendered spot; the Published tick (the
- *  gate) and the Slug (the URL) have no wire. */
+ *  becomes on the right. The post is the fixed "Why Dogs Are Good" depiction
+ *  (POST, drawn from code). Five properties carry a wire to where they land:
+ *  the Title, the Description (the lede), the Category, the Tags and the body.
+ *  The Slug (the URL), the Published date and the Author have none — the date
+ *  and author show in the byline but are not wired, to keep the picture read-
+ *  able. Coordinates are Playwright-measured against the lg layout. */
 const POST_X1 = 45.9
 const POST_LINES: { wire: Wire; y1: number; x2: number; y2: number }[] = [
-  { wire: "purple", y1: 14.8, x2: 56.2, y2: 18.0 },
-  { wire: "teal", y1: 33.1, x2: 56.2, y2: 38.9 },
-  { wire: "green", y1: 37.8, x2: 56.2, y2: 44.9 },
-  { wire: "orange", y1: 41.7, x2: 56.2, y2: 51.0 },
-  { wire: "red", y1: 45.6, x2: 56.2, y2: 57.1 },
-  { wire: "pink", y1: 55.5, x2: 56.2, y2: 71.4 },
+  { wire: "purple", y1: 22.3, x2: 56.5, y2: 27.3 },
+  { wire: "teal", y1: 30.9, x2: 56.5, y2: 35.3 },
+  { wire: "orange", y1: 37.3, x2: 56.5, y2: 55.1 },
+  { wire: "red", y1: 37.3, x2: 56.5, y2: 60.2 },
+  { wire: "pink", y1: 57.4, x2: 56.5, y2: 75.9 },
 ]
 
 function BlogMap({ T, content }: Props) {
-  const value = (key: string, fallback: string) => slotText(content, key, fallback)
-  const title = value("features.mirror.post.title", "Why Dogs Are Good")
-  const slug = value("features.mirror.post.slug", "/why-dogs-are-good")
-  const description = value("features.mirror.post.description", "Wondering why dogs are good? In this ultimate guide, we dive into 7 paw-sitive reasons dogs are good. Number 4 will shock you. Read on!")
-  const date = value("features.mirror.post.date", "28 November 2026")
-  const meta = value("features.mirror.post.meta", "28 November 2026 · 2 min read")
-  const author = value("features.mirror.post.author", "Jo Regular")
-  const initials = value("features.mirror.post.initials", "JR")
-  const category = value("features.mirror.post.category", "News")
-  const tags = value("features.mirror.post.tags", "Business")
-  const body = value(
-    "features.mirror.post.body",
-    "In today's fast-paced world, have you ever stopped to ask yourself: why are dogs good? Whether you're a seasoned dog owner or a curious newcomer, this post is for you. Grab a cup of coffee, get comfortable, and let's dive in.",
-  )
-  const heading = value("features.mirror.post.heading", "Introduction: The Paws-itive Truth")
-  const body2 = value(
-    "features.mirror.post.body2",
-    "Let's be honest. We've all been there. You're scrolling on your phone at 2 a.m., and suddenly a dog appears on your screen. Your heart melts. You smile.",
-  )
-
+  // Only the browser-chrome address is a slot (seeded, so it reads the running
+  // site's host); the post itself is the fixed POST depiction, drawn from code.
+  const host = slotText(content, "features.mirror.post.host", "your-site.example/blog/why-dogs-are-good")
   return (
     <div>
       <p className="eyebrow mb-4 text-fine text-sub">
@@ -248,125 +289,117 @@ function BlogMap({ T, content }: Props) {
       </p>
       <div className="relative">
         <div className="grid items-start gap-6 lg:grid-cols-2 lg:gap-24">
-          {/* the Post, opened as a page in Notion */}
-          <div data-notion aria-hidden="true" className="rounded-card border p-4 sm:p-5">
-            <Crumb parts={[siteName(content), value("features.mirror.db.name", "Content"), value("features.mirror.post.crumb", "Posts")]} />
-            <div className="n-ui-head mt-3">
-              <span className="n-ui-icon">
-                <Icon name="dog" />
-              </span>
-              <span data-wire="purple" className="map-target n-ui-title mt-2 block text-head-s">
-                {title}
-              </span>
-            </div>
-            <div className="n-ui-rows mt-3">
-              <div className="n-ui-prop">
-                <span className="n-ui-name text-fine">
-                  <Icon name="check-circle" />
-                  {PROPS.published}
+          {/* the Post, opened as a page in Notion: cover band, icon and title,
+              then the property peek Notion shows (Slug · Description · Category ·
+              Tags), the Discussions line, and the body */}
+          <div data-notion aria-hidden="true" className="overflow-hidden rounded-card border">
+            <span className="n-cover block">
+              <img className="n-cover-img" src="/demo/cover-dogs.webp" alt="" />
+            </span>
+            <div className="p-4 sm:p-5">
+              <div className="n-ui-head">
+                <span className="n-ui-icon">
+                  <Icon name="dog" />
                 </span>
-                <span className="n-ui-val">
-                  <span className="n-ui-check" data-green data-on />
+                <span data-wire="purple" className="map-target n-ui-title mt-2 block text-head-s">
+                  {POST.title}
                 </span>
               </div>
-              <div className="n-ui-prop">
-                <span className="n-ui-name text-fine">
-                  <Icon name="file-text" />
-                  {PROPS.slug}
-                </span>
-                <span className="n-ui-val truncate text-small">{slug}</span>
-              </div>
-              <div className="n-ui-prop">
-                <span className="n-ui-name text-fine">
-                  <Icon name="file-text" />
-                  {PROPS.description}
-                </span>
-                <span className="n-ui-val truncate text-small">{description}</span>
-              </div>
-              <div data-wire="teal" className="map-target n-ui-prop">
-                <span className="n-ui-name text-fine">
-                  <Icon name="calendar-blank" />
-                  {PROPS.publishedDate}
-                </span>
-                <span className="n-ui-val text-small">{date}</span>
-              </div>
-              <div data-wire="green" className="map-target n-ui-prop">
-                <span className="n-ui-name text-fine">
-                  <Icon name="users-three" />
-                  {PROPS.author}
-                </span>
-                <span className="n-ui-val text-small">
-                  <span className="n-person">
-                    <span className="n-avatar">{initials}</span>
-                    {author}
+              <p className="n-view-details mt-1 text-fine">{POST.viewDetails}</p>
+              <div className="n-peek mt-3">
+                <div className="n-peek-prop">
+                  <span className="n-peek-name text-fine">
+                    <Icon name="file-text" />
+                    {PROPS.slug}
                   </span>
-                </span>
-              </div>
-              <div data-wire="orange" className="map-target n-ui-prop">
-                <span className="n-ui-name text-fine">
-                  <Icon name="tag" />
-                  {PROPS.category}
-                </span>
-                <span className="n-ui-val">
-                  <span className="n-ui-tag text-fine" data-tone="red">
-                    {category}
+                  <span className="n-peek-val truncate text-small">{POST.slug}</span>
+                </div>
+                <div data-wire="teal" className="map-target n-peek-prop">
+                  <span className="n-peek-name text-fine">
+                    <Icon name="file-text" />
+                    {PROPS.description}
                   </span>
-                </span>
-              </div>
-              <div data-wire="red" className="map-target n-ui-prop">
-                <span className="n-ui-name text-fine">
-                  <Icon name="tag" />
-                  {PROPS.tags}
-                </span>
-                <span className="n-ui-val">
-                  <span className="n-ui-tag text-fine" data-tone="green">
-                    {tags}
+                  <span className="n-peek-val truncate text-small">{POST.description}</span>
+                </div>
+                <div data-wire="orange" className="map-target n-peek-prop">
+                  <span className="n-peek-name text-fine">
+                    <Icon name="tag" />
+                    {PROPS.category}
                   </span>
-                </span>
+                  <span className="n-peek-val">
+                    <span className="n-ui-tag text-fine" data-tone="red">
+                      {POST.category}
+                    </span>
+                  </span>
+                </div>
+                <div data-wire="red" className="map-target n-peek-prop">
+                  <span className="n-peek-name text-fine">
+                    <Icon name="tag" />
+                    {PROPS.tags}
+                  </span>
+                  <span className="n-peek-val">
+                    <span className="n-ui-tag text-fine" data-tone="green">
+                      {POST.tags}
+                    </span>
+                  </span>
+                </div>
               </div>
-            </div>
-            <div className="n-body mt-4 text-small">
-              <p data-wire="pink" className="map-target">
-                {body}
-              </p>
-              <p className="n-body-h text-ui">{heading}</p>
-              <p>{body2}</p>
+              <div className="n-discussions mt-4">
+                <p className="n-view-details text-fine">{POST.discussions}</p>
+                <p className="n-comment mt-1.5 text-small">
+                  <span className="n-comment-avatar" />
+                  <span className="n-comment-ph">{POST.comment}</span>
+                </p>
+              </div>
+              <div className="n-body mt-4 text-small">
+                <p className="n-reading">{POST.readingTime}</p>
+                <p data-wire="pink" className="map-target">
+                  {POST.body}
+                </p>
+                <p className="n-body-h text-ui">{POST.heading}</p>
+                <p>{POST.body2}</p>
+              </div>
             </div>
           </div>
 
-          {/* the post page that Post becomes */}
-          <SiteFrame host={value("features.mirror.post.host", "your-site.example/blog/why-dogs-are-good")}>
+          {/* the post page that Post becomes: the same cover (wearing the
+              look's tint here), then the title, the Description as the lede, the
+              byline (Published date and Author, plain), the Category and Tags,
+              and the body */}
+          <SiteFrame host={host}>
             <div aria-hidden="true">
+              <span className="cover-tint -mx-5 -mt-5 mb-4 block sm:-mx-7 sm:-mt-7">
+                <img className="n-cover-img" src="/demo/cover-dogs.webp" alt="" />
+              </span>
               <div className="n-c-gray flex h-[44px] w-[44px] items-center text-head-l leading-none">
                 <Icon name="dog" />
               </div>
               <Target wire="purple" className="title-slab title-display mt-2 block text-head-m">
-                {title}
+                {POST.title}
               </Target>
-              <p className="mt-3 text-lead leading-relaxed text-ink">{description}</p>
+              <Target wire="teal" className="mt-3 block text-lead leading-relaxed text-ink">
+                {POST.description}
+              </Target>
               <div className="mt-4 border-b border-line pb-3">
-                <Target wire="teal" className="block">
-                  <PropertyRow name={PROPS.published}>{meta}</PropertyRow>
-                </Target>
-                <Target wire="green" className="block">
-                  <PropertyRow name={PROPS.author}>{author}</PropertyRow>
-                </Target>
+                <PropertyRow name={PROPS.published}>{POST.meta}</PropertyRow>
+                <PropertyRow name={PROPS.author}>{POST.author}</PropertyRow>
                 <Target wire="orange" className="block">
                   <PropertyRow name={PROPS.category}>
-                    <Tag color="orange">{category}</Tag>
+                    <Tag color="orange">{POST.category}</Tag>
                   </PropertyRow>
                 </Target>
                 <Target wire="red" className="block">
                   <PropertyRow name={PROPS.tags}>
-                    <Tag color="green">{tags}</Tag>
+                    <Tag color="green">{POST.tags}</Tag>
                   </PropertyRow>
                 </Target>
               </div>
-              <Target wire="pink" className="mt-4 block text-body leading-relaxed text-ink">
-                {body}
+              <p className="n-reading mt-4 text-body text-sub">{POST.readingTime}</p>
+              <Target wire="pink" className="mt-2 block text-body leading-relaxed text-ink">
+                {POST.body}
               </Target>
-              <p className="title-slab mt-4 text-head-s">{heading}</p>
-              <p className="mt-2 text-body leading-relaxed text-ink">{body2}</p>
+              <p className="title-slab mt-4 text-head-s">{POST.heading}</p>
+              <p className="mt-2 text-body leading-relaxed text-ink">{POST.body2}</p>
             </div>
           </SiteFrame>
         </div>

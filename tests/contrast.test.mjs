@@ -214,7 +214,7 @@ test("dark glows in the dark: a green-black page, and the band, the mark, the ti
     assert.ok(css.includes(`:root[data-theme="dark"] ${selector} {`), `nothing glows on ${selector}`)
   }
   // pictures glow green, but never the goods for sale: a buyer sees what they would buy
-  assert.match(css, /:root\[data-theme="dark"\] :is\(img, video, svg\[role="img"\]\):not\(\[data-badge\] \*, \[data-goods\], \[data-goods\] \*, \.cover-tint \*, \[data-untinted\] \*, \.dark\\:invert\) \{\s*filter:[^;]*hue-rotate/)
+  assert.match(css, /:root\[data-theme="dark"\] :is\(img, video, svg\[role="img"\]\):not\(\[data-badge\] \*, \[data-goods\], \[data-goods\] \*, \.cover-tint \*, \[data-untinted\] \*, \.n-cover-img, \.dark\\:invert\) \{\s*filter:[^;]*hue-rotate/)
   assert.match(css, /:root\[data-theme="dark"\] img\.dark\\:invert \{\s*filter: invert\(1\)/, "an inverted logo loses its inversion")
 })
 
@@ -267,7 +267,7 @@ test("mono is black, white and grey: every colour in its block has r = g = b", (
     if (/^(c|n)-/.test(name) && !value.startsWith("var(") && name !== "c-surface") assert.ok(name in tokens(selectorOf("mono")), `mono inherits --${name} from light`)
   }
   // its pictures are drawn in grey, all but Notion's badge and the goods for sale, which are left unaltered
-  assert.match(css, /:root\[data-theme="mono"\] :is\(img, svg, video\):not\(\[data-badge\] \*, \[data-goods\], \[data-goods\] \*, \.cover-tint \*\) \{\s*filter: grayscale\(1\);/)
+  assert.match(css, /:root\[data-theme="mono"\] :is\(img, svg, video\):not\(\[data-badge\] \*, \[data-goods\], \[data-goods\] \*, \.cover-tint \*, \.n-cover-img\) \{\s*filter: grayscale\(1\);/)
 })
 
 test("a cover is printed in its look's one ink: the label's blue, the deep green, grey, the accent", () => {

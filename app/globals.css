@@ -960,7 +960,7 @@
      Notion made it (it is black or white already), and so are the goods
      for sale (data-goods), as in every look: a buyer sees what they would
      buy. */
-  :root[data-theme="mono"] :is(img, svg, video):not([data-badge] *, [data-goods], [data-goods] *, .cover-tint *) {
+  :root[data-theme="mono"] :is(img, svg, video):not([data-badge] *, [data-goods], [data-goods] *, .cover-tint *, .n-cover-img) {
     filter: grayscale(1);
   }
 
@@ -994,7 +994,7 @@
   :root[data-theme="dark"] .text-accent {
     filter: drop-shadow(0 0 5px rgb(var(--c-accent) / 0.6));
   }
-  :root[data-theme="dark"] :is(img, video, svg[role="img"]):not([data-badge] *, [data-goods], [data-goods] *, .cover-tint *, [data-untinted] *, .dark\:invert) {
+  :root[data-theme="dark"] :is(img, video, svg[role="img"]):not([data-badge] *, [data-goods], [data-goods] *, .cover-tint *, [data-untinted] *, .n-cover-img, .dark\:invert) {
     filter: grayscale(1) sepia(1) hue-rotate(55deg) saturate(2) brightness(0.85) drop-shadow(0 0 12px rgb(var(--c-glow) / 0.3));
   }
   /* a logo inverted to show on a dark ground keeps its inversion, and glows */
@@ -1244,49 +1244,83 @@
 [data-wire="pink"] {
   --wire: #ad1a72;
 }
-/* the header of a database view: its icon and name, and the Published column */
-.db-head {
-  border-bottom: 1px solid var(--n-line);
+/* "View details" and the "Discussions" label on a Notion page: Notion's muted
+   grey, a touch smaller than its body */
+.n-view-details {
+  color: var(--n-sub);
 }
-.db-head svg {
-  color: var(--n-icon);
-}
-/* the Notion breadcrumb above a database or page */
-.db-crumb {
+/* the comment line under "Discussions": a small round avatar, then Notion's
+   grey "Add a comment…" placeholder */
+.n-comment {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   color: var(--n-sub);
 }
-.db-crumb svg {
-  color: var(--n-icon);
-}
-/* a database row: a colour bar on the edge nearest the page it feeds, then
-   its key (Notion shows a text property's value, here the slot's name, in a
-   monospace), its value in Notion's ink, a Kind pill and the Published tick */
-.db-row {
-  display: grid;
-  grid-template-columns: 3px minmax(0, 1fr) auto auto;
-  align-items: center;
-  gap: 10px;
-  padding: 7px 0;
-}
-.db-row > .db-wire {
-  align-self: stretch;
+.n-comment-avatar {
+  flex: none;
+  width: 20px;
+  height: 20px;
   border-radius: 9999px;
-  background: var(--wire);
+  background: #e3e2e0;
 }
-.db-key {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  color: var(--n-sub);
+/* a body line Notion's writer set in italic (here the post's reading-time note) */
+.n-reading {
+  font-style: italic;
 }
-.db-val {
+/* a Notion page's cover: a wide photo band above the icon and title. In the
+   Notion depiction (left) it is the fixed picture, the same in every look
+   (.n-cover-img is exempt from the theme image filters, like the rest of the
+   depiction); on the rendered page (right) the same photo is wrapped in
+   .cover-tint, so it wears the look's one ink exactly as a real cover does, and
+   the diagram shows the tint the site adds. */
+.n-cover {
+  overflow: hidden;
+}
+.n-cover-img {
+  display: block;
+  width: 100%;
+  height: 92px;
+  object-fit: cover;
+}
+@media (min-width: 640px) {
+  .n-cover-img {
+    height: 116px;
+  }
+}
+/* Notion's collapsed property peek under the title: the properties side by
+   side (Slug · Description · Category · Tags), each a muted name over its value,
+   wrapping on a narrow panel. The horizontal layout matches Notion's own. */
+.n-peek {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
+.n-peek-prop {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
   min-width: 0;
-  font-weight: 600;
-  color: var(--n-ink);
+  max-width: 100%;
 }
-.db-rows > * + * {
-  border-top: 1px solid var(--n-line);
+.n-peek-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--n-sub);
+  white-space: nowrap;
+}
+.n-peek-name svg {
+  color: var(--n-icon);
+  flex: none;
+}
+.n-peek-val {
+  color: var(--n-ink);
+  max-width: 15rem;
+}
+/* the grey placeholder in the "Add a comment…" line */
+.n-comment-ph {
+  color: var(--n-sub);
 }
 /* a field on the rendered page that a wire points to: a soft colour tab on
    its leading edge, so the mapping reads even where a connector cannot */
@@ -1306,6 +1340,135 @@
 }
 .wire-dot {
   fill: var(--wire);
+}
+
+/* A Notion database's table view (the "Everything" grid), drawn as Notion
+   draws it: the view tabs and the New button, then a header row of columns,
+   then the rows. Like the rest of this depiction it is a faithful picture in
+   Notion's own light colours and UI font, aria-hidden. */
+.n-grid-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--n-sub);
+}
+.n-grid-bar svg {
+  color: var(--n-icon);
+}
+.n-grid-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.n-grid-tab[data-active] {
+  color: var(--n-ink);
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 var(--n-ink);
+  padding-bottom: 6px;
+}
+.n-grid-tools {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--n-icon);
+}
+.n-grid-new {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #2383e2;
+  color: #fff;
+  border-radius: var(--r-text);
+  padding: 3px 9px;
+  font-weight: 500;
+}
+/* a row of the grid: Kind, Order, Title, Text, the Published tick and Status,
+   with a colour bar on the edge nearest the page it feeds */
+.n-grid-row {
+  display: grid;
+  grid-template-columns: 3px auto 22px minmax(0, 0.9fr) minmax(0, 1.1fr) 18px auto;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 0;
+}
+.n-grid-head {
+  display: grid;
+  grid-template-columns: 3px auto 22px minmax(0, 0.9fr) minmax(0, 1.1fr) 18px auto;
+  align-items: center;
+  gap: 9px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--n-line);
+  color: var(--n-sub);
+}
+.n-grid-head svg {
+  color: var(--n-icon);
+}
+.n-grid-colname {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.n-grid-rows > .n-grid-row + .n-grid-row {
+  border-top: 1px solid var(--n-line);
+}
+/* keep the grid readable on a narrow screen: below its natural width the fixed
+   and intrinsic columns would squeeze the Title and Text columns shut and hide
+   the keys and values the diagram is about, so the head and rows hold a minimum
+   width and the panel scrolls across to them instead of clipping them. */
+.n-grid-scroll {
+  overflow-x: auto;
+}
+.n-grid-head,
+.n-grid-rows {
+  min-width: 26rem;
+}
+.n-grid-row > .n-grid-wire {
+  align-self: stretch;
+  border-radius: 9999px;
+  background: var(--wire);
+}
+.n-grid-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.n-grid-cell svg {
+  color: var(--n-icon);
+  flex: none;
+}
+.n-grid-order {
+  color: var(--n-sub);
+  text-align: right;
+}
+.n-grid-title {
+  color: var(--n-ink);
+}
+.n-grid-text {
+  color: var(--n-sub);
+}
+/* Notion's green status pill: a dot and the status, in its own soft green */
+.n-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  border-radius: 9999px;
+  background: #dbeddb;
+  color: #1c3829;
+  padding: 1px 8px;
+  white-space: nowrap;
+}
+.n-status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #448361;
+  flex: none;
 }
 
 /* a question's plus becomes a minus when it opens */

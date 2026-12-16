@@ -51,6 +51,11 @@ const ALLOWED = [
     why: "the Product Hunt launch card is fixed to match Product Hunt's own embed, so its wording is not a Notion slot and cannot be overridden",
   })),
   { file: "components/sections/template/services.tsx", text: "Aa", why: "a type specimen: letters shown as letters, not as words" },
+  {
+    file: "components/sections/template/side-by-side.tsx",
+    text: "Aa",
+    why: "the Title column's type specimen in the Notion-grid depiction: Notion prints 'Aa' before a text column's name, letters shown as letters (the grid is aria-hidden, drawn from code so it reads the same on every site)",
+  },
 ]
 
 /** Attributes whose words a reader sees or hears. */
