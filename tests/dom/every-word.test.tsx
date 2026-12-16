@@ -192,6 +192,11 @@ const NOT_SLOTS: { words: string; why: string }[] = [
   },
   { words: MAKER.studio, why: "the maker's studio, in the template's credit (lib/site.ts)" },
   { words: "Made for Notion", why: "the badge's own words" },
+  // the Product Hunt embed card in the footer: fixed to match Product Hunt's
+  // own embed, so it is not a Notion slot (components/layout/site-footer.tsx)
+  { words: "REPO THEM - Notion CMS", why: "the Product Hunt embed card's title" },
+  { words: "A Notion-powered CMS and Next.js starter template", why: "the Product Hunt embed card's line" },
+  { words: "Check it out on Product Hunt", why: "the Product Hunt embed card's button" },
   { words: "Aa", why: "a type specimen: letters shown as letters" },
   // the cookie question's tools: their own names, which must be the tools
   // actually loaded, so they are code (the strip's tools are slots, `logos.*`)

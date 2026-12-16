@@ -1,15 +1,15 @@
 // The Product Hunt launch card in the footer (components/layout/site-footer.tsx):
-// always in the footer (a link alone, PRODUCT_HUNT_URL or the cta row's own,
-// turns it on; a fork clears the address to take it away). It is laid out like
-// Product Hunt's embed card — the thumbnail, the product title, a line and the
-// coral Product Hunt pill — but its thumbnail is the site's own mark, never
-// Product Hunt's hotlinked image.
+// a compact card under the Made for Notion badge, laid out like Product Hunt's
+// own embed — the thumbnail, the product title, a line and the coral Product
+// Hunt pill. Its wording is fixed to Product Hunt's embed, not a Notion slot,
+// so nothing overrides it; its thumbnail is the site's own mark, never Product
+// Hunt's hotlinked image. A link alone (PRODUCT_HUNT_URL, or the cta row's own)
+// turns it on; a fork clears the address to take it away.
 import { render, within } from "@testing-library/react"
 import { describe, expect, test, vi } from "vitest"
 
 import { SiteFooter } from "@/components/layout/site-footer"
 import { PRODUCT_HUNT_URL } from "@/lib/site"
-import { notionCopy } from "@/lib/slots"
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/", useRouter: () => ({ push: () => {} }) }))
 // next/font runs only in Next's compiler; the layout needs its class names alone
@@ -22,12 +22,12 @@ const footer = (content: Record<string, string>) =>
 const card = (el: HTMLElement) => el.querySelector("section[aria-labelledby='footer-ph-title']") as HTMLElement | null
 
 describe("the footer's Product Hunt card", () => {
-  test("is always in the footer, with the built-in wording, the site's mark, and the coral pill out to the launch", () => {
-    // even the starter site (no Notion): the built-in wording shows
+  test("is the fixed Product Hunt embed, with the site's mark and the coral pill out to the launch", () => {
+    // even the starter site (no Notion): the card's fixed wording shows
     const el = footer({})
     const section = card(el)
     expect(section).not.toBeNull()
-    // the built-in heading
+    // the fixed title, matching Product Hunt's embed, whatever Notion holds
     expect(within(section!).getByRole("heading", { name: "REPO THEM - Notion CMS" })).toBeTruthy()
     // the thumbnail is the site's own drawing, not a hotlinked Product Hunt image
     expect(section!.querySelector("svg.mark")).not.toBeNull()
@@ -41,18 +41,16 @@ describe("the footer's Product Hunt card", () => {
     expect(button.className).toContain("bg-[#ff6154]")
   })
 
-  test("takes the Notion row's wording and link when they are set", () => {
-    const el = footer(
-      notionCopy({
-        "footer.ph.title": "On Product Hunt",
-        "footer.ph.body": "A Notion-powered CMS and Next.js starter template",
-        "footer.ph.cta": "See it on Product Hunt",
-      }),
-    )
+  test("the fixed wording is not a Notion slot, so a ticked row cannot change it", () => {
+    // the old footer.ph.* rows must no longer drive the card's text
+    const el = footer({
+      "footer.ph.title": "SOMETHING ELSE",
+      "footer.ph.body": "overridden body",
+    })
     const section = card(el)
-    expect(section).not.toBeNull()
-    expect(within(section!).getByRole("heading", { name: "On Product Hunt" })).toBeTruthy()
-    expect(within(section!).getByRole("link", { name: /See it on Product Hunt/ })).toBeTruthy()
+    expect(within(section!).getByRole("heading", { name: "REPO THEM - Notion CMS" })).toBeTruthy()
+    expect(section!.textContent).not.toContain("SOMETHING ELSE")
+    expect(section!.textContent).not.toContain("overridden body")
   })
 
   test("stays off when a fork clears PRODUCT_HUNT_URL and the row has no link of its own", async () => {
@@ -62,10 +60,7 @@ describe("the footer's Product Hunt card", () => {
       PRODUCT_HUNT_URL: "",
     }))
     const { SiteFooter: ForkFooter } = await import("@/components/layout/site-footer")
-    const { notionCopy: mark } = await import("@/lib/slots")
-    const el = render(
-      <ForkFooter content={mark({ "footer.ph.title": "On Product Hunt", "footer.ph.cta": "Check it out" })} cookies={false} />,
-    ).container as HTMLElement
+    const el = render(<ForkFooter content={{}} cookies={false} />).container as HTMLElement
     vi.doUnmock("@/lib/site")
     expect(el.querySelector("section[aria-labelledby='footer-ph-title']")).toBeNull()
   })

@@ -45,6 +45,11 @@ const ALLOWED = [
     text: "Made for Notion",
     why: "the badge is Notion's own file, unaltered, and this is what it says",
   },
+  ...["REPO THEM - Notion CMS", "A Notion-powered CMS and Next.js starter template", "Check it out on Product Hunt"].map((text) => ({
+    file: "components/layout/site-footer.tsx",
+    text,
+    why: "the Product Hunt launch card is fixed to match Product Hunt's own embed, so its wording is not a Notion slot and cannot be overridden",
+  })),
   { file: "components/sections/template/services.tsx", text: "Aa", why: "a type specimen: letters shown as letters, not as words" },
 ]
 
