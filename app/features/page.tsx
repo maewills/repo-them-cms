@@ -9,6 +9,7 @@ import { DeploySteps } from "@/components/sections/template/deploy"
 import { IngredientChips, INGREDIENTS_PATH } from "@/components/sections/template/ingredients"
 import { TemplateFacts, TemplateRows, TemplateStates, TemplateTravel } from "@/components/sections/template/how-it-works"
 import { TemplateServices, TemplateSplits } from "@/components/sections/template/services"
+import { TemplateSideBySide } from "@/components/sections/template/side-by-side"
 import { ServiceCounter } from "@/components/sections/service-counter"
 import { JsonLd } from "@/components/system/json-ld"
 import { LinkedText } from "@/components/system/linked-text"
@@ -52,6 +53,7 @@ export default async function FeaturesPage() {
   const answered = answeredRows(templateRows)
   const jumps = [
     { href: "#rows", key: "rows", name: "How it works" },
+    { href: "#side-by-side", key: "mirror", name: "See it side by side" },
     { href: "#ingredients", key: "ingredients", name: "Every ingredient" },
     { href: "#deploy", key: "deploy", name: "Deploy in five steps" },
     { href: "#services", key: "services", name: "Have it made" },
@@ -139,6 +141,8 @@ export default async function FeaturesPage() {
       <div id="rows">
         <TemplateRows T={T} content={content} />
       </div>
+
+      <TemplateSideBySide T={T} content={content} />
 
       <MarketingSection labelledBy="features-tabs-title" className="pt-0 sm:pt-0">
         <SectionHead id="features-tabs-title" align="center" size="section" title={<T k="features.tabs.title">four things it does</T>} />
