@@ -4,13 +4,11 @@ import { CookieSettingsLink } from "@/components/layout/cookie-settings-link"
 import { NewsletterForm } from "@/components/layout/newsletter-form"
 import { makeT, pickCopy, plainText, siteDescriptor, siteName, slotHidden, slotHref, type SiteCopy } from "@/components/system/notion-text"
 import { Label, SiteMark, Stripe, Wordmark } from "@/components/ui/label"
-import { ButtonLink } from "@/components/ui/button"
 import { makerTitle } from "@/components/sections/service-counter"
 import { ThemeSelect } from "@/components/ui/theme-switch"
 import { siteMenus, type FooterColumn } from "@/lib/menus"
 import type { SiteLogo } from "@/lib/share"
 import { MAKER, PRODUCT_HUNT_URL, REPO_URL, TEMPLATE_NAME } from "@/lib/site"
-import { fromNotion } from "@/lib/slots"
 import { outsideLink } from "@/lib/outside"
 
 /**
@@ -50,11 +48,11 @@ export function SiteFooter({
   const name = siteName(content)
   const renamed = name.trim().toLowerCase() !== TEMPLATE_NAME.toLowerCase()
   const linkClass = "inline-flex min-h-target min-w-target items-center text-ui text-sub tone hover:text-ink"
-  // the maker's Product Hunt launch card: the row's own Link, else the
-  // template's address. A fork clears PRODUCT_HUNT_URL and leaves the row
-  // unticked, so `showPH` is false and the card is gone.
+  // the Product Hunt launch card: the row's own Link, else the template's
+  // address. The card is always in the footer; a fork takes it away by
+  // clearing PRODUCT_HUNT_URL (and the cta row's own link).
   const phHref = slotHref(content, "footer.ph.cta", PRODUCT_HUNT_URL)
-  const showPH = fromNotion(content) && !slotHidden(content, "footer.ph.title") && Boolean(phHref)
+  const showPH = Boolean(phHref)
 
   return (
     <footer className="mt-12 bg-page">
@@ -144,36 +142,45 @@ export function SiteFooter({
           </div>
         </div>
 
-        {/* The template's own Product Hunt launch. It is maker-specific, like
-            the service counter and the star card, so it is gated to the
-            maker's connected site: `fromNotion` keeps it off the starter, and
-            a ticked `footer.ph.title` row turns it on (a fork's row is seeded
-            unticked, so a copy stays a generic site). No Product Hunt badge
-            artwork or hotlinked image: the mark is the site's own and the
-            link goes out, per the no-third-party-hosts rule. */}
+        {/* The Product Hunt launch card, laid out like Product Hunt's own
+            embed: the thumbnail, the product title, a line and the Product
+            Hunt pill (its brand coral, #ff6154, the same in every look as a
+            brand mark is — like Notion's badge and the goods). It is always in
+            the footer; a fork takes it away by clearing PRODUCT_HUNT_URL. The
+            thumbnail is the site's own mark, not Product Hunt's hotlinked
+            image: that file is a third-party host the CSP forbids. */}
         {showPH ? (
           <section
             aria-labelledby="footer-ph-title"
-            className="mb-12 flex flex-col gap-5 rounded-panel bg-panel p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8"
+            className="mb-12 rounded-panel bg-panel p-6 sm:p-8"
+            data-product-hunt=""
           >
             <div className="flex items-start gap-4">
-              <SiteMark logo={logo} className="h-10 w-10 shrink-0" />
-              <div>
-                <h2 id="footer-ph-title" className="title-slab text-head-s">
-                  <T k="footer.ph.title">on Product Hunt</T>
+              <SiteMark logo={logo} className="h-16 w-16 shrink-0 rounded-card" />
+              <div className="min-w-0">
+                {/* Product Hunt's embed sets its title in the system sans,
+                    not the house slab, so it keeps its caps and reads as the
+                    product's name on the card. */}
+                <h2 id="footer-ph-title" className="text-head-s font-semibold leading-tight text-ink">
+                  <T k="footer.ph.title">REPO THEM - Notion CMS</T>
                 </h2>
                 <p className="mt-1 max-w-measure text-ui leading-relaxed text-sub">
-                  <T k="footer.ph.body">
-                    A Notion-powered CMS and Next.js starter template. If it is useful to you, a vote helps the next person find it.
-                  </T>
+                  <T k="footer.ph.body">A Notion-powered CMS and Next.js starter template</T>
                 </p>
               </div>
             </div>
-            <ButtonLink href={phHref} tone="accent" className="shrink-0">
+            {/* Product Hunt's coral pill, held to its brand colour in every
+                look, so it reads as the Product Hunt button it is. */}
+            <a
+              href={phHref}
+              className="press mt-4 inline-flex min-h-target items-center justify-center gap-1.5 rounded-full bg-[#ff6154] px-5 py-2 text-ui font-semibold leading-tight text-white hover:bg-[#e8503f]"
+              {...outsideLink(phHref)}
+            >
               <T k="footer.ph.cta" words>
                 Check it out on Product Hunt
               </T>
-            </ButtonLink>
+              <span aria-hidden="true">→</span>
+            </a>
           </section>
         ) : null}
 
