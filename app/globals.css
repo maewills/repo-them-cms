@@ -960,7 +960,7 @@
      Notion made it (it is black or white already), and so are the goods
      for sale (data-goods), as in every look: a buyer sees what they would
      buy. */
-  :root[data-theme="mono"] :is(img, svg, video):not([data-badge] *, [data-goods], [data-goods] *, .cover-tint *) {
+  :root[data-theme="mono"] :is(img, svg, video):not([data-badge] *, [data-goods], [data-goods] *, .cover-tint *, .n-cover-img) {
     filter: grayscale(1);
   }
 
@@ -994,7 +994,7 @@
   :root[data-theme="dark"] .text-accent {
     filter: drop-shadow(0 0 5px rgb(var(--c-accent) / 0.6));
   }
-  :root[data-theme="dark"] :is(img, video, svg[role="img"]):not([data-badge] *, [data-goods], [data-goods] *, .cover-tint *, [data-untinted] *, .dark\:invert) {
+  :root[data-theme="dark"] :is(img, video, svg[role="img"]):not([data-badge] *, [data-goods], [data-goods] *, .cover-tint *, [data-untinted] *, .n-cover-img, .dark\:invert) {
     filter: grayscale(1) sepia(1) hue-rotate(55deg) saturate(2) brightness(0.85) drop-shadow(0 0 12px rgb(var(--c-glow) / 0.3));
   }
   /* a logo inverted to show on a dark ground keeps its inversion, and glows */
@@ -1268,6 +1268,60 @@
 .n-reading {
   font-style: italic;
 }
+/* a Notion page's cover: a wide photo band above the icon and title. In the
+   Notion depiction (left) it is the fixed picture, the same in every look
+   (.n-cover-img is exempt from the theme image filters, like the rest of the
+   depiction); on the rendered page (right) the same photo is wrapped in
+   .cover-tint, so it wears the look's one ink exactly as a real cover does, and
+   the diagram shows the tint the site adds. */
+.n-cover {
+  overflow: hidden;
+}
+.n-cover-img {
+  display: block;
+  width: 100%;
+  height: 92px;
+  object-fit: cover;
+}
+@media (min-width: 640px) {
+  .n-cover-img {
+    height: 116px;
+  }
+}
+/* Notion's collapsed property peek under the title: the properties side by
+   side (Slug · Description · Category · Tags), each a muted name over its value,
+   wrapping on a narrow panel. The horizontal layout matches Notion's own. */
+.n-peek {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
+.n-peek-prop {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  max-width: 100%;
+}
+.n-peek-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--n-sub);
+  white-space: nowrap;
+}
+.n-peek-name svg {
+  color: var(--n-icon);
+  flex: none;
+}
+.n-peek-val {
+  color: var(--n-ink);
+  max-width: 15rem;
+}
+/* the grey placeholder in the "Add a comment…" line */
+.n-comment-ph {
+  color: var(--n-sub);
+}
 /* a field on the rendered page that a wire points to: a soft colour tab on
    its leading edge, so the mapping reads even where a connector cannot */
 .map-target {
@@ -1359,6 +1413,17 @@
 }
 .n-grid-rows > .n-grid-row + .n-grid-row {
   border-top: 1px solid var(--n-line);
+}
+/* keep the grid readable on a narrow screen: below its natural width the fixed
+   and intrinsic columns would squeeze the Title and Text columns shut and hide
+   the keys and values the diagram is about, so the head and rows hold a minimum
+   width and the panel scrolls across to them instead of clipping them. */
+.n-grid-scroll {
+  overflow-x: auto;
+}
+.n-grid-head,
+.n-grid-rows {
+  min-width: 26rem;
 }
 .n-grid-row > .n-grid-wire {
   align-self: stretch;
