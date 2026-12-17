@@ -249,3 +249,25 @@ Nothing prints while they're unset, and a value that isn't shaped like a
 token prints nothing either.
 
 After that, submit `https://<your site>/sitemap.xml` in both.
+
+### Reading the page indexing report
+
+Search Console's **Pages** report lists the addresses Google found and
+chose not to index, under a reason each. On a site built from this
+template most of them are the site working as designed. Open a reason to
+see its addresses, and compare them with this list.
+
+| Reason | Addresses expected there | Needs fixing when |
+| --- | --- | --- |
+| Excluded by 'noindex' tag | `/cart` and `/subscribed`; the example shop (`/shop`, its products and collections) until `COMMERCE_PROVIDER` is set; every page while no Notion is connected; the 404 page | a page you want found is listed: check its row is ticked and Notion is connected |
+| Not found (404) | `/404` and `/small-print`, the two links to the 404 on purpose (`NOT_FOUND_LINKS` in `lib/nav.ts`); a page or post you unticked, or whose Slug you changed | an address on the site's own pages is listed: Search Console names the page that links to it |
+| Page with redirect | `http://` and `www.` addresses, once the host sends them to your domain; the `/go/<slug>` links | an address in the sitemap is listed |
+| Alternative page with proper canonical tag | the Markdown copies (`/blog/<slug>.md` and the rest), each naming its page as canonical; an address with tracking added (`?utm_source=`) | an address in the sitemap is listed |
+| Crawled, currently not indexed | Google's own choice, often for a new site or a short page (a tag with one post) | rarely: links from other sites, and time, move a page out of it |
+
+A changed Slug leaves its old address at a 404. To keep a page's old links,
+leave the Slug as it is.
+
+Once a fix is live, open the reason and press **Validate fix**. Google
+checks the listed addresses again over the next few weeks. A reason made of
+expected addresses needs no validation.
