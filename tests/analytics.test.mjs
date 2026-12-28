@@ -262,8 +262,10 @@ test("a no deletes the support chat's item by the name posthog-js keeps it under
   const ROOT = new URL("..", import.meta.url).pathname
   const library = dirname(createRequire(join(ROOT, "package.json")).resolve("posthog-js/package.json"))
   const chat = readFileSync(join(library, "dist", "conversations.js"), "utf8")
-  // posthog-js names it from the project's key; an update that renames it fails here
-  const prefix = /return i\?"(ph_conv_)"\+i:null/.exec(chat)?.[1]
+  // posthog-js names it from the project's key, `ph_conv_<token>`; the
+  // identifier it holds the token in is minified and moves between releases,
+  // so only the prefix and its shape are matched. A rename fails here.
+  const prefix = /"(ph_conv_)"\+[A-Za-z0-9_$]+:null/.exec(chat)?.[1]
   assert.ok(prefix, "posthog-js no longer keeps the chat under ph_conv_<key>: forget() would leave it")
   assert.equal(posthogChatStorageName("phc_x"), `${prefix}phc_x`)
   assert.match(read("components/layout/posthog-analytics.tsx"), /\[name, posthogChatStorageName\(key\)\]/, "forget() deletes the chat's item")
