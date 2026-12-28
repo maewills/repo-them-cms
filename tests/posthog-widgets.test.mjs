@@ -28,8 +28,16 @@ function declarations(selector) {
 
 /** What a survey's box is given inline by posthog-js. */
 const surveyNames = [...new Set([...dist("surveys.js").matchAll(/setProperty\("(--ph-survey-[a-z-]+)"/g)].map((m) => m[1]))]
-/** What the chat reads, each with a fallback of its own. */
-const chatNames = [...new Set([...dist("conversations.js").matchAll(/Te\("([a-z-]+)"/g)].map((m) => `--ph-conv-${m[1]}`))]
+/** What the chat reads, each with a fallback of its own. posthog-js builds
+ *  every one through a helper, `(e, t) => `var(--ph-conv-${e}, ${t})``; the
+ *  helper's name is minified and moves between releases, so it is read from
+ *  the helper's own body here, not written in, and the names it is called
+ *  with are the public contract this test holds. */
+const chatSource = dist("conversations.js")
+const chatHelper = /([A-Za-z0-9_$]+)\s*=\s*\([^)]*\)\s*=>\s*`var\(--ph-conv-\$\{/.exec(chatSource)?.[1]
+const chatNames = chatHelper
+  ? [...new Set([...chatSource.matchAll(new RegExp(`${chatHelper.replace(/\$/g, "\\$")}\\("([a-z-]+)"`, "g"))].map((m) => `--ph-conv-${m[1]}`))]
+  : []
 
 // layout the library keeps, not the look: room, stacking, padding, and the
 // bottom edge it draws only for a pop-up docked to the window's edge
@@ -49,6 +57,7 @@ const fromTokens = (value) => {
 test("posthog-js still draws surveys in a box of their own, and the chat in its container", () => {
   assert.ok(surveyNames.length >= 15, `found ${surveyNames.length} survey variables: has posthog-js changed how it styles surveys?`)
   assert.match(dist("surveys.js"), /PostHogSurvey-\$\{e\.id\}/, "the survey's box is no longer PostHogSurvey-<id>")
+  assert.ok(chatHelper, "posthog-js no longer builds its chat variables as var(--ph-conv-<name>)")
   assert.ok(chatNames.length >= 8, `found ${chatNames.length} chat variables`)
   assert.match(dist("conversations.js"), /"ph-conversations-widget-container"/, "the chat's container has a new id")
 })
